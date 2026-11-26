@@ -1,0 +1,2745 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>にゃんこ大戦争 オマージュ年代診断</title>
+<style>
+  /* =========================
+     デザイントークン・基本スタイル
+     ========================= */
+  :root {
+    --bg: #FAF6EE;
+    --bg-dot: #E6DEC8;
+    --surface: #FFFFFF;
+    --surface-sub: #F6F2E9;
+    --ink: #1B1C1D;
+    --ink-sub: #5A5E65;
+    --border: #1B1C1D;
+    --border-soft: #DCD5C5;
+    --gold: #F5A623;
+    --gold-soft: #FFF4DC;
+    --blue: #1A73E8;
+    --blue-soft: #E8F1FD;
+    --green: #169C5D;
+    --green-soft: #E5F8EE;
+    --red: #E5484D;
+    --red-soft: #FDECEC;
+    --purple: #7C4DFF;
+    --purple-soft: #F2ECFF;
+    --teal: #0F9D9A;
+    --teal-soft: #E3F7F6;
+    --shadow: 0 4px 0 #1B1C1D;
+    --shadow-sm: 0 2px 0 #1B1C1D;
+    --radius: 16px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    min-height: 100%;
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--bg-dot) 1.3px, transparent 1.3px);
+    background-size: 20px 20px;
+    color: var(--ink);
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 18px 14px 52px;
+  }
+
+  /* =========================
+     ヘッダーバー
+     ========================= */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .topbar.hidden {
+    display: none;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 900;
+    font-size: 15.5px;
+    background: none;
+    border: none;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+    padding: 4px 0;
+    text-align: left;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    border: 1.5px solid var(--border);
+    color: var(--ink);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .sound-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: var(--shadow-sm);
+    touch-action: manipulation;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .sound-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+
+  .sound-btn.muted {
+    background: var(--surface-sub);
+    color: var(--ink-sub);
+  }
+
+  /* =========================
+     カード＆画面遷移
+     ========================= */
+  .card {
+    background: var(--surface);
+    border: 2.5px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 22px 20px;
+    margin-bottom: 18px;
+  }
+
+  .screen {
+    display: none;
+    animation: fadeUp 0.22s ease-out;
+  }
+
+  .screen.active {
+    display: block;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* =========================
+     ボタン共通
+     ========================= */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 11px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.08s ease, background 0.12s ease;
+    text-decoration: none;
+    touch-action: manipulation;
+  }
+
+  .btn:hover { background: var(--surface-sub); }
+  .btn:active { transform: translateY(2px); box-shadow: none; }
+  .btn-gold { background: var(--gold); color: var(--ink); }
+  .btn-gold:hover { background: #E69715; }
+  .btn-blue { background: var(--blue); color: #FFFFFF; }
+  .btn-blue:hover { background: #145EC0; }
+  .btn-dark { background: var(--ink); color: #FFFFFF; }
+  .btn-dark:hover { background: #313438; }
+  .btn-sm { padding: 7px 12px; font-size: 12px; }
+  .btn-ghost { box-shadow: none; border-color: var(--border-soft); color: var(--ink-sub); }
+
+  /* =========================
+     タイトル画面
+     ========================= */
+  .hero {
+    text-align: center;
+    padding-top: 18px;
+    padding-bottom: 22px;
+  }
+
+  .hero-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .hero-header-left {
+    justify-self: start;
+  }
+
+  .hero-header-right {
+    justify-self: end;
+  }
+
+  .cat-emblem {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto;
+    display: block;
+  }
+
+  .hero-title {
+    font-size: clamp(23px, 5.4vw, 31px);
+    font-weight: 900;
+    line-height: 1.26;
+    margin-bottom: 18px;
+  }
+
+  .rule-box {
+    background: linear-gradient(135deg, #FFF7DF 0%, #FFEFF4 100%);
+    border: 2.5px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    padding: 15px 18px 14px;
+    text-align: left;
+    margin-bottom: 20px;
+  }
+
+  .rule-badge {
+    display: inline-block;
+    background: var(--red);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 3px 12px;
+    border-radius: 999px;
+    border: 2px solid var(--border);
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+
+  .rule-main {
+    font-size: clamp(15px, 3.8vw, 17.5px);
+    font-weight: 900;
+    line-height: 1.75;
+    color: var(--ink);
+    text-align: left;
+    margin-bottom: 0;
+  }
+
+  .rule-em {
+    color: var(--red);
+    font-weight: 900;
+  }
+
+  /* 診断コース2択 */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 4px;
+  }
+
+  .mode-card {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    background: var(--surface);
+    border: 2.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 15px 14px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    font-family: inherit;
+    color: var(--ink);
+    touch-action: manipulation;
+  }
+
+  .mode-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #1B1C1D;
+  }
+
+  .mode-card:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #1B1C1D;
+  }
+
+  .mode-card.m20 { background: linear-gradient(180deg, #FFFFFF 0%, #F2F8FF 100%); }
+  .mode-card.m40 { background: linear-gradient(180deg, #FFFFFF 0%, #FFF7E4 100%); }
+
+  .mode-tag {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    margin-bottom: 8px;
+  }
+
+  .m20 .mode-tag { background: var(--blue-soft); color: #124E9E; }
+  .m40 .mode-tag { background: var(--gold); color: var(--ink); }
+
+  .mode-name {
+    font-size: 18px;
+    font-weight: 900;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .mode-desc {
+    font-size: 12.5px;
+    color: var(--ink-sub);
+    margin-bottom: 12px;
+    flex: 1;
+  }
+
+  .mode-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+
+  .meta-pill {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--surface);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 6px;
+    padding: 2px 7px;
+    color: var(--ink-sub);
+  }
+
+  .mode-cta {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 900;
+    padding: 10px 10px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+  }
+
+  .m20 .mode-cta { background: var(--blue); color: #FFFFFF; }
+  .m40 .mode-cta { background: var(--ink); color: #FFFFFF; }
+
+  /* =========================
+     診断回答画面（正誤非表示・高速テンポ）
+     ========================= */
+  .quiz-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-sub);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 12px;
+    background: var(--surface-sub);
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold) 0%, #FFBE42 100%);
+    transition: width 0.24s ease;
+  }
+
+  .char-showcase {
+    background: linear-gradient(180deg, #FFFDF8 0%, #FFF5DF 100%);
+    border: 2.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 16px 14px;
+    margin-bottom: 14px;
+  }
+
+  .char-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    text-align: left;
+  }
+
+  .char-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .char-img-frame {
+    width: 180px;
+    height: 180px;
+    max-width: 200px;
+    max-height: 200px;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 6px;
+  }
+
+  .char-img-frame.has-img {
+    border-style: solid;
+  }
+
+  .char-img-frame img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .char-img-placeholder {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink-sub);
+    letter-spacing: 0.05em;
+    user-select: none;
+  }
+
+  .char-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .q-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+  }
+
+  .q-badge.genre-game { background: var(--blue-soft); color: #124E9E; border-color: var(--blue); }
+  .q-badge.genre-anime { background: var(--purple-soft); color: #4A24B5; border-color: var(--purple); }
+  .q-badge.genre-movie { background: var(--red-soft); color: #B42329; border-color: var(--red); }
+  .q-badge.genre-culture { background: var(--teal-soft); color: #086C6A; border-color: var(--teal); }
+
+  .char-name-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--ink-sub);
+    margin-bottom: 2px;
+  }
+
+  .char-name {
+    font-size: clamp(22px, 5.4vw, 29px);
+    font-weight: 900;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+
+  .char-question-lead {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink-sub);
+  }
+
+  .choices {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .choice-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    background: #E8F5FF;
+    border: 2.5px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    font-family: inherit;
+    color: var(--ink);
+    transition: transform 0.08s ease, background 0.1s ease;
+    touch-action: manipulation;
+  }
+
+  .choice-btn:hover {
+    background: #D4ECFF;
+    transform: translateY(-1px);
+  }
+
+  .choice-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+
+  .choice-btn.selected {
+    background: var(--gold);
+    box-shadow: none;
+    transform: translateY(1px);
+  }
+
+  .choice-btn.unknown-btn {
+    background: #FFEDF3;
+    border: 2.5px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    padding: 11px 14px;
+  }
+
+  .choice-btn.unknown-btn:hover {
+    background: #FFDCE8;
+    border-color: var(--border);
+    transform: translateY(-1px);
+  }
+
+  .choice-btn.unknown-btn:active {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+
+  .choice-btn.unknown-btn.selected {
+    background: #FFC4D8;
+    border-style: solid;
+    border-color: var(--border);
+    box-shadow: none;
+    transform: translateY(1px);
+  }
+
+  .choice-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    font-weight: 900;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .choice-text {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.35;
+    flex: 1;
+  }
+
+  .choice-sub {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-sub);
+    margin-top: 1px;
+  }
+
+  .quiz-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1.5px solid var(--border-soft);
+  }
+
+  .kbd-hint {
+    font-size: 11px;
+    color: var(--ink-sub);
+  }
+
+  /* =========================
+     解析中ローディング画面
+     ========================= */
+  .loading-card {
+    text-align: center;
+    padding: 48px 20px;
+  }
+
+  .bounce-cat {
+    width: 86px;
+    height: 86px;
+    margin: 0 auto 14px;
+    display: block;
+    animation: catBounce 0.52s infinite alternate ease-in-out;
+  }
+
+  @keyframes catBounce {
+    from { transform: translateY(0) scale(1, 1); }
+    to   { transform: translateY(-11px) scale(0.96, 1.04); }
+  }
+
+  /* =========================
+     結果画面（年代診断メイン！）
+     ========================= */
+  .result-hero {
+    text-align: center;
+    background: linear-gradient(180deg, #FFFDF8 0%, #FFF4DB 100%);
+  }
+
+  .result-mode-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .result-age-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink-sub);
+    margin-top: 6px;
+  }
+
+  .result-age-num {
+    font-size: clamp(46px, 11vw, 62px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 2px 0 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .result-age-unit {
+    font-size: 22px;
+    font-weight: 900;
+    margin-left: 3px;
+  }
+
+  .result-birth {
+    font-size: 16px;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+
+  .result-range {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 13px;
+    margin-bottom: 14px;
+  }
+
+  .result-title-box {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: left;
+    margin-bottom: 14px;
+  }
+
+  .result-rank-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 9px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: #FFFFFF;
+    margin-bottom: 6px;
+  }
+
+  .result-nickname {
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1.3;
+    margin-bottom: 5px;
+  }
+
+  .result-comment {
+    font-size: 13.5px;
+    color: var(--ink-sub);
+  }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .kpi-box {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .kpi-label { font-size: 11px; font-weight: 700; color: var(--ink-sub); }
+  .kpi-val { font-size: 17px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 10.5px; color: var(--ink-sub); }
+
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* 20問 → 40問アップグレード＆比較 */
+  .upgrade-banner {
+    background: linear-gradient(135deg, #E8F1FD 0%, #FFF4DC 100%);
+    border: 2.5px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .upgrade-banner.hidden { display: none; }
+  .upgrade-banner h3 { font-size: 15.5px; font-weight: 900; margin-bottom: 2px; }
+  .upgrade-banner p { font-size: 12.5px; color: var(--ink-sub); }
+
+  .compare-box {
+    background: var(--blue-soft);
+    border: 2px solid var(--blue);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+
+  .compare-box.hidden { display: none; }
+
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .compare-cell {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .compare-arrow {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--blue);
+  }
+
+  /* グラフ＆セクション見出し */
+  .sec-title {
+    font-size: 16px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+
+  .sec-sub {
+    font-size: 12.5px;
+    color: var(--ink-sub);
+    margin-bottom: 14px;
+  }
+
+  /* SVG 確率分布グラフ */
+  .dist-wrap {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  #distSvg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .dist-tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--ink);
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 7px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+    z-index: 10;
+  }
+
+  /* 5年代別ヒートバー */
+  .bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bar-row-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .bar-track {
+    width: 100%;
+    height: 15px;
+    background: var(--surface-sub);
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.5s ease;
+  }
+
+  .era-summary-note {
+    margin-top: 12px;
+    background: var(--gold-soft);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* 実年齢の答え合わせ */
+  .age-check-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .age-input {
+    width: 112px;
+    padding: 8px 12px;
+    font-size: 15px;
+    font-weight: 800;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .age-check-out {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--surface-sub);
+    border: 1.5px solid var(--border);
+    font-size: 13px;
+    font-weight: 700;
+    display: none;
+  }
+
+  /* 最後の答え合わせ（正誤＆元ネタ解説） */
+  .answer-summary-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .ans-stat-pill {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-sub);
+  }
+
+  .ans-stat-pill.ok { background: var(--green-soft); color: #0D7A47; border-color: var(--green); }
+  .ans-stat-pill.ng { background: var(--red-soft); color: #B42329; border-color: var(--red); }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .pill-btn {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    touch-action: manipulation;
+  }
+
+  .pill-btn.active {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  .review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .review-item {
+    border: 1.5px solid var(--border-soft);
+    border-left: 5px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    background: var(--surface);
+  }
+
+  .review-item.ok { border-left-color: var(--green); }
+  .review-item.ng { border-left-color: var(--red); background: #FFF9F9; }
+  .review-item.unk { border-left-color: #9AA0A6; background: #FAF9F6; }
+
+  .review-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  .review-char {
+    font-size: 14.5px;
+    font-weight: 900;
+  }
+
+  .review-tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+  }
+
+  .review-item.ok .review-tag { background: var(--green-soft); color: #0C6B3F; border-color: var(--green); }
+  .review-item.ng .review-tag { background: var(--red-soft); color: #B42329; border-color: var(--red); }
+  .review-item.unk .review-tag { background: var(--surface-sub); color: var(--ink-sub); border-color: #9AA0A6; }
+
+  .review-ans {
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 3px;
+  }
+
+  .review-reason {
+    font-size: 12px;
+    color: var(--ink-sub);
+  }
+
+  /* 履歴リスト */
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .history-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1.5px solid var(--border-soft);
+    border-radius: 10px;
+    background: var(--surface-sub);
+    font-size: 12.5px;
+  }
+
+  /* トースト通知 */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: #FFFFFF;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    z-index: 999;
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--ink-sub);
+    margin-top: 16px;
+  }
+
+  /* モバイル最適化 */
+  @media (max-width: 620px) {
+    .mode-grid { grid-template-columns: 1fr; }
+    .kpi-strip { grid-template-columns: 1fr; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .compare-arrow { transform: rotate(90deg); text-align: center; }
+    .kbd-hint { display: none; }
+    .card { padding: 18px 14px; }
+    .char-body { gap: 10px; }
+    .char-img-frame { width: 112px; height: 112px; }
+    .char-name { font-size: clamp(18px, 5vw, 23px); }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- トップヘッダー（タイトル画面では非表示） -->
+  <header class="topbar hidden" id="topbar">
+    <button type="button" class="brand" id="homeBtn" title="トップへ戻る">
+      <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M12 24 L15 8 L27 17 Q32 16 37 17 L49 8 L52 24 C57 30 57 42 51 49 C45 55 39 57 32 57 C25 57 19 55 13 49 C7 42 7 30 12 24 Z" fill="#FFFFFF" stroke="#1B1C1D" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="23" cy="36" r="3" fill="#1B1C1D"/>
+        <circle cx="41" cy="36" r="3" fill="#1B1C1D"/>
+        <path d="M26 42 Q32 47 38 42" fill="none" stroke="#1B1C1D" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span>にゃんこオマージュ年代診断</span>
+    </button>
+    <div class="topbar-right">
+      <span class="brand-badge js-year-badge">2026年基準</span>
+      <button type="button" class="sound-btn js-sound-toggle" aria-label="効果音の切り替え">
+        <span class="js-sound-icon">🔊</span>
+        <span class="js-sound-text">音ON</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 画面1：タイトル画面 -->
+  <section id="screen-title" class="screen active">
+    <div class="card hero">
+      <div class="hero-header">
+        <div class="hero-header-left">
+          <span class="brand-badge js-year-badge">2026年基準</span>
+        </div>
+        <svg class="cat-emblem" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="52" r="42" fill="#FFF4DC" stroke="#1B1C1D" stroke-width="3"/>
+          <path d="M22 40 L26 17 L42 30 Q50 28 58 30 L74 17 L78 40 C85 48 84 65 76 74 C68 82 59 85 50 85 C41 85 32 82 24 74 C16 65 15 48 22 40 Z" fill="#FFFFFF" stroke="#1B1C1D" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="38" cy="55" r="3.6" fill="#1B1C1D"/>
+          <circle cx="62" cy="55" r="3.6" fill="#1B1C1D"/>
+          <path d="M43 62 Q47 67 50 63 Q53 67 57 62" fill="none" stroke="#1B1C1D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="77" cy="24" r="14" fill="#F5A623" stroke="#1B1C1D" stroke-width="2.5"/>
+          <text x="77" y="29" text-anchor="middle" font-size="13" font-weight="900" fill="#1B1C1D">歳?</text>
+        </svg>
+        <div class="hero-header-right">
+          <button type="button" class="sound-btn js-sound-toggle" aria-label="効果音の切り替え">
+            <span class="js-sound-icon">🔊</span>
+            <span class="js-sound-text">音ON</span>
+          </button>
+        </div>
+      </div>
+
+      <h1 class="hero-title">にゃんこ大戦争<br>オマージュ年代診断</h1>
+
+      <div class="rule-box">
+        <div class="rule-badge">⚡ 診断のルール</div>
+        <p class="rule-main">
+          ✨️原作を<span class="rule-em">テンポよく</span>選んでね！<br>
+          ✨️わからなければ<span class="rule-em">「次に進む」</span>を選んでね！
+        </p>
+      </div>
+
+      <!-- 2コース選択 -->
+      <div class="mode-grid">
+        <button type="button" class="mode-card m20" id="start20Btn">
+          <span class="mode-tag">サクッと診断</span>
+          <div class="mode-name">クイック20問診断</div>
+          <p class="mode-desc">
+            5つの年代（60〜70s／80s／90s／00s／10〜20s）から各4問ずつ厳選出題。結果後に残り20問を追加することもできます。
+          </p>
+          <div class="mode-pills">
+            <span class="meta-pill">所要 約2分</span>
+            <span class="meta-pill">5年代 × 各4問</span>
+          </div>
+          <span class="mode-cta">20問で年代を診断する</span>
+        </button>
+
+        <button type="button" class="mode-card m40" id="start40Btn">
+          <span class="mode-tag">高精度・完全解析</span>
+          <div class="mode-name">精密40問フル診断</div>
+          <p class="mode-desc">
+            ゲーム・アニメ・映画・TV玩具の全40キャラを完全網羅！幅広い知識を持つ人でも誤差を小さく絞り込みます。
+          </p>
+          <div class="mode-pills">
+            <span class="meta-pill">所要 約3〜4分</span>
+            <span class="meta-pill">5年代 × 各8問</span>
+          </div>
+          <span class="mode-cta">全40問で精密診断する</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 診断履歴（タイトル画面） -->
+    <div class="card" id="titleHistoryCard" style="display:none;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+        <div class="sec-title" style="margin-bottom:0;">最近の診断履歴</div>
+        <button type="button" class="btn btn-sm btn-ghost" id="clearHistoryTitleBtn">履歴消去</button>
+      </div>
+      <p class="sec-sub">20問診断と40問診断の結果を見比べられます。</p>
+      <div class="history-list" id="titleHistoryList"></div>
+    </div>
+  </section>
+
+  <!-- 画面2：回答画面（正誤非表示・サクサク進行） -->
+  <section id="screen-quiz" class="screen">
+    <div class="card">
+      <div class="quiz-topbar">
+        <span class="pill" id="quizModePill">クイック20問診断</span>
+        <span id="quizCounter">Q1 / 20（残り約2分）</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="char-showcase">
+        <div class="char-body">
+          <div class="char-info">
+            <div class="char-badges">
+              <span class="q-badge" id="qGenreBadge">🎮 ゲーム</span>
+              <span class="q-badge" id="qRarityBadge">EX・第3形態</span>
+            </div>
+            <div class="char-name-label">にゃんこ大戦争 登場キャラ</div>
+            <h2 class="char-name" id="qCharName">ネコボンバー</h2>
+            <p class="char-question-lead">元ネタ（原作）だと思うものを直感で選んでください</p>
+          </div>
+          <!-- キャラクター画像枠（最大200×200px以内・画像未設定時は「（仮）」表示） -->
+          <div class="char-img-frame" id="qCharImgFrame" aria-label="キャラクター画像枠">
+            <span class="char-img-placeholder">（仮）</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4択＋「わからない」 -->
+      <div class="choices" id="choicesWrap"></div>
+
+      <div class="quiz-footer">
+        <button type="button" class="btn btn-sm" id="prevBtn">← 前の問題へ</button>
+        <span class="kbd-hint">キーボード：1〜4で選択 / 5で次に進む / Backspaceで戻る</span>
+        <button type="button" class="btn btn-sm btn-ghost" id="quitBtn">中断</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 画面3：解析中アニメーション -->
+  <section id="screen-loading" class="screen">
+    <div class="card loading-card">
+      <svg class="bounce-cat" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M20 38 L24 14 L41 27 Q50 25 59 27 L76 14 L80 38 C87 47 86 65 77 75 C69 83 60 86 50 86 C40 86 31 83 23 75 C14 65 13 47 20 38 Z" fill="#FFFFFF" stroke="#1B1C1D" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M33 53 L43 53 M57 53 L67 53" stroke="#1B1C1D" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="50" cy="65" r="4" fill="#1B1C1D"/>
+      </svg>
+      <h2 style="font-size:20px;font-weight:900;margin-bottom:6px;">回答パターンから年代を逆算中…</h2>
+      <p style="font-size:13px;color:var(--ink-sub);" id="loadingSub">5つの年代への反応バランスから生まれ年分布を算出しています</p>
+    </div>
+  </section>
+
+  <!-- 画面4：結果画面（年代あて全ふり＋最後に答え合わせ） -->
+  <section id="screen-result" class="screen">
+    <div class="card result-hero">
+      <div class="result-mode-row">
+        <span class="q-badge" id="resModeBadge">クイック20問診断</span>
+        <span class="q-badge" id="resStyleBadge">直撃世代タイプ</span>
+      </div>
+
+      <div id="resCatWrap"></div>
+
+      <div class="result-age-label" id="resAgeLabel">あなたの推定年齢（2026年時点）</div>
+      <div class="result-age-num" id="resAgeNum">35<span class="result-age-unit">歳</span></div>
+      <div class="result-birth" id="resBirthText">推定生まれ年：1991年（平成3年）前後</div>
+      <div class="result-range" id="resRangeText">推定レンジ：32〜38歳（誤差目安 ±2.8歳）</div>
+
+      <div class="result-title-box">
+        <span class="result-rank-badge" id="resTierBadge">にゃんこ世代称号</span>
+        <div class="result-nickname" id="resNickname">平成カルチャー直撃の勇者にゃんこ</div>
+        <p class="result-comment" id="resComment">コメント</p>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-box">
+          <div class="kpi-label">年代推定の確信度</div>
+          <div class="kpi-val" id="resConfVal">82%</div>
+          <div class="kpi-sub" id="resConfSub">ばらつき ±2.4歳</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">最も強い直撃年代</div>
+          <div class="kpi-val" id="resPeakEraVal">1990年代</div>
+          <div class="kpi-sub" id="resPeakEraSub">的中率 88%</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">元ネタ的中数</div>
+          <div class="kpi-val" id="resScoreVal">15 / 20</div>
+          <div class="kpi-sub" id="resScoreSub">わからない 3問</div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-gold" id="copyResultBtn">診断結果をコピー</button>
+        <a class="btn btn-dark" id="shareXBtn" href="#" target="_blank" rel="noopener noreferrer">Xで結果をポスト</a>
+        <button type="button" class="btn" id="backTitleBtn">トップに戻る</button>
+      </div>
+    </div>
+
+    <!-- 20問モード時：残り20問を追加して40問フル診断へ -->
+    <div class="upgrade-banner hidden" id="upgradeBanner">
+      <div>
+        <h3>さらに年代の精度を上げませんか？（残り20問を追加）</h3>
+        <p>今の20問の回答を引き継ぎ、残り20問を答えて<strong>精密40問フル診断</strong>へアップグレード！20問版との推定変化も比較できます。</p>
+      </div>
+      <button type="button" class="btn btn-blue" id="upgradeTo40Btn">残り20問を追加して精度UP →</button>
+    </div>
+
+    <!-- 20問 → 40問 精度比較ボックス -->
+    <div class="compare-box hidden" id="compareBox">
+      <div class="sec-title" style="font-size:14.5px;color:#124E9E;">20問診断 vs 40問フル診断 推定比較</div>
+      <p style="font-size:12px;color:var(--ink-sub);" id="compareNote"></p>
+      <div class="compare-grid">
+        <div class="compare-cell">
+          <div style="font-size:11px;font-weight:800;color:var(--ink-sub);">クイック20問診断</div>
+          <div style="font-size:19px;font-weight:900;" id="cmp20Age"></div>
+          <div style="font-size:11.5px;color:var(--ink-sub);" id="cmp20Sd"></div>
+        </div>
+        <div class="compare-arrow">→</div>
+        <div class="compare-cell" style="border-color:var(--blue);border-width:2px;">
+          <div style="font-size:11px;font-weight:800;color:var(--blue);">精密40問フル診断</div>
+          <div style="font-size:19px;font-weight:900;" id="cmp40Age"></div>
+          <div style="font-size:11.5px;color:var(--ink-sub);" id="cmp40Sd"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 生まれ年 確率分布グラフ（SVG） -->
+    <div class="card">
+      <div class="sec-title">生まれ年 確率分布グラフ（ベイズ推定）</div>
+      <p class="sec-sub">山が細く尖っているほど年代がピンポイントに絞られています。グラフに触れる（カーソルを合わせる）と各年の確率が見られます。</p>
+      <div class="dist-wrap" id="distWrap">
+        <svg id="distSvg" viewBox="0 0 640 218" role="img" aria-label="推定生まれ年の確率分布グラフ"></svg>
+        <div class="dist-tooltip" id="distTooltip"></div>
+      </div>
+    </div>
+
+    <!-- 5年代別 反応ヒートバー -->
+    <div class="card">
+      <div class="sec-title">5年代別 元ネタ反応グラフ</div>
+      <p class="sec-sub">どの時代のオマージュ元ネタに強く反応したかを年代別に可視化しています。</p>
+      <div class="bar-list" id="eraBars"></div>
+      <div class="era-summary-note" id="eraSummaryNote"></div>
+    </div>
+
+    <!-- 実年齢との答え合わせ -->
+    <div class="card">
+      <div class="sec-title">実年齢と答え合わせ（任意・ブラウザ内完結）</div>
+      <p class="sec-sub">あなたの実年齢を入力すると、推定年齢とのギャップ（レトロ通度・若々しさ）を診断します。</p>
+      <div class="age-check-row">
+        <input type="number" id="realAgeInput" class="age-input" min="6" max="99" placeholder="例: 34">
+        <span style="font-weight:800;font-size:14px;">歳</span>
+        <button type="button" class="btn btn-sm btn-gold" id="checkRealAgeBtn">誤差をチェック</button>
+      </div>
+      <div class="age-check-out" id="realAgeOutput"></div>
+    </div>
+
+    <!-- 最後にまとめて：全問の正解・不正解＆元ネタ解説 -->
+    <div class="card">
+      <div class="sec-title">答え合わせ：全問の元ネタ＆正誤リスト</div>
+      <p class="sec-sub">回答中は非表示にしていた各キャラの原作と、あなたの回答結果をまとめて確認できます。</p>
+      <div class="answer-summary-strip" id="answerSummaryStrip"></div>
+      <div class="filter-pills" id="reviewFilters">
+        <button type="button" class="pill-btn active" data-filter="all">すべて</button>
+        <button type="button" class="pill-btn" data-filter="ok">正解のみ</button>
+        <button type="button" class="pill-btn" data-filter="ng">不正解のみ</button>
+        <button type="button" class="pill-btn" data-filter="unk">わからない</button>
+        <button type="button" class="pill-btn" data-filter="60-70s">60〜70年代</button>
+        <button type="button" class="pill-btn" data-filter="80s">80年代</button>
+        <button type="button" class="pill-btn" data-filter="90s">90年代</button>
+        <button type="button" class="pill-btn" data-filter="00s">00年代</button>
+        <button type="button" class="pill-btn" data-filter="10-20s">10〜20年代</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+
+    <!-- 診断履歴 -->
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+        <div class="sec-title" style="margin-bottom:0;">診断履歴（最新6件）</div>
+        <button type="button" class="btn btn-sm btn-ghost" id="clearHistoryResBtn">履歴を消去</button>
+      </div>
+      <p class="sec-sub">このブラウザに保存された最近の診断結果です。</p>
+      <div class="history-list" id="resultHistoryList"></div>
+    </div>
+  </section>
+
+  <footer class="footer-note">
+    ※本アプリは『にゃんこ大戦争』のオマージュ・パロディ考察をもとに制作した非公式ファン診断アプリです。すべての計算はブラウザ内で完結します。
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  /* =========================
+     定数・年代・ジャンル定義
+     ========================= */
+  const CURRENT_YEAR = Math.max(2026, new Date().getFullYear());
+  const MIN_BIRTH_YEAR = 1962;
+  const MAX_BIRTH_YEAR = CURRENT_YEAR - 10;
+  const HISTORY_KEY = "nyanko_omage_age_diag_v2";
+
+  const GENRES = {
+    game:    { label: "🎮 ゲーム",          badgeClass: "genre-game" },
+    anime:   { label: "📺 アニメ・漫画",    badgeClass: "genre-anime" },
+    movie:   { label: "🎬 映画・特撮",      badgeClass: "genre-movie" },
+    culture: { label: "✨ TV・玩具・流行",  badgeClass: "genre-culture" }
+  };
+
+  const ERAS = [
+    { key: "60-70s", label: "1960〜70年代（昭和レジェンド期）",  short: "60〜70年代",  color: "#D94848" },
+    { key: "80s",    label: "1980年代（FC・バブル黄金期）",      short: "1980年代",    color: "#F5A623" },
+    { key: "90s",    label: "1990年代（SFC・平成初期ブーム）",   short: "1990年代",    color: "#0F9D9A" },
+    { key: "00s",    label: "2000年代（DS・Wii・平成中期）",     short: "2000年代",    color: "#1A73E8" },
+    { key: "10-20s", label: "2010〜20年代（3DS・Switch・令和）", short: "10〜20年代",  color: "#7C4DFF" }
+  ];
+
+  /* =========================
+     全40問データ（5年代 × 各8問 ＝ 40問）
+     year: 主流行・発売年 / peakAge: 最も吸収しやすい年齢
+     evergreen: 後追い認知されやすさ(0.05=時代限定 〜 0.65=国民的定番)
+     fame: 流行当時の浸透度(0.4〜1.0)
+     in20: クイック20問（各年代4問ずつ、時代判別力が高い問題を優先採用）
+     img: キャラ画像のURLまたは相対パス（例: "images/q01.webp"、空文字で「（仮）」表示）
+     ========================= */
+  const QUESTIONS = [
+    // ---------- 1960〜1970年代（8問） ----------
+    {
+      id: 1, era: "60-70s", year: 1968, yearLabel: "1966年〜", peakAge: 9, evergreen: 0.42, fame: 0.90, in20: false,
+      genre: "movie", charName: "ネコジャラミ", rarity: "基本・巨神ネコ第3形態", img: "",
+      clue: "Tシャツの襟を頭の上まですっぽり被って顔を隠したポーズ。昭和から定番の怪獣モノマネ。",
+      answer: "『ウルトラマン』", dummies: ["『ゴジラ』", "『仮面ライダー』", "『ガメラ』"],
+      explain: "『ウルトラマン』（1966年）第23話の棲星怪獣「ジャミラ」と、シャツを頭に被る「ジャミラごっこ」が元ネタです。"
+    },
+    {
+      id: 2, era: "60-70s", year: 1971, yearLabel: "1968年〜", peakAge: 12, evergreen: 0.35, fame: 0.85, in20: true,
+      genre: "anime", charName: "ネコボクサー（第3形態：ネコリベンジ）", rarity: "激レア", img: "",
+      clue: "リーゼント風の髪型にグローブをはめたボクサー。第3形態では「真っ白に燃え尽きた」ような白髪になる。",
+      answer: "『あしたのジョー』", dummies: ["『はじめの一歩』", "『リングにかけろ』", "『タイガーマスク』"],
+      explain: "名作ボクシング漫画『あしたのジョー』（1968〜1973年）の主人公・矢吹ジョーが元ネタ。第3形態の白髪も伝説の最終回オマージュです。"
+    },
+    {
+      id: 3, era: "60-70s", year: 1973, yearLabel: "1972年", peakAge: 8, evergreen: 0.25, fame: 0.85, in20: true,
+      genre: "anime", charName: "超合珍ニャジンガー", rarity: "EXキャラ", img: "",
+      clue: "頭部に小型メカが合体する巨大ロボット風のにゃんこ。名前は「超合金」とスーパーロボットのもじり。",
+      answer: "『マジンガーZ』", dummies: ["『ゲッターロボ』", "『勇者ライディーン』", "『新世紀エヴァンゲリオン』"],
+      explain: "永井豪原作『マジンガーZ』（1972年放送）と大ヒット玩具「超合金」が元ネタ。頭部のパイルダー風デザインが特徴です。"
+    },
+    {
+      id: 4, era: "60-70s", year: 1974, yearLabel: "1973年", peakAge: 13, evergreen: 0.35, fame: 0.85, in20: false,
+      genre: "movie", charName: "カンフーにゃんこ", rarity: "EXキャラ", img: "",
+      clue: "黒いカンフーパンツ姿で鋭い拳法を繰り出す、伝説の香港アクションスター風のにゃんこ。",
+      answer: "『燃えよドラゴン』", dummies: ["『少林サッカー』", "『ベスト・キッド』", "『カンフーハッスル』"],
+      explain: "ブルース・リー主演『燃えよドラゴン』（1973年）が元ネタ。昭和のカンフーブームを象徴する存在です。"
+    },
+    {
+      id: 5, era: "60-70s", year: 1981, yearLabel: "1977年〜", peakAge: 12, evergreen: 0.16, fame: 0.88, in20: true,
+      genre: "culture", charName: "ネコクイズ王", rarity: "レア・イベント限定", img: "",
+      clue: "頭に早押しランプ付きの大きな帽子（ウルトラハット風）をかぶり、クイズに挑む姿。",
+      answer: "『アメリカ横断ウルトラクイズ』", dummies: ["『クイズダービー』", "『クイズ$ミリオネア』", "『東大王』"],
+      explain: "日本テレビの伝説的番組『アメリカ横断ウルトラクイズ』（1977〜1998年）の早押しハットが元ネタです。"
+    },
+    {
+      id: 6, era: "60-70s", year: 1979, yearLabel: "1978年", peakAge: 11, evergreen: 0.22, fame: 0.82, in20: false,
+      genre: "movie", charName: "酔拳にゃんこ", rarity: "EX・第2形態", img: "",
+      clue: "ひょうたん型の徳利（とっくり）を片手にフラフラと酔った動きから変幻自在の拳法を放つ。",
+      answer: "『ドランクモンキー 酔拳』", dummies: ["『プロジェクトA』", "『ポリス・ストーリー』", "『少林寺木人拳』"],
+      explain: "ジャッキー・チェンの大出世作『ドランクモンキー 酔拳』（1978年・日本公開1979年）が元ネタです。"
+    },
+    {
+      id: 7, era: "60-70s", year: 1980, yearLabel: "1979年", peakAge: 12, evergreen: 0.45, fame: 0.90, in20: false,
+      genre: "anime", charName: "ニャア少佐", rarity: "EX・イベント限定", img: "",
+      clue: "赤い軍服と仮面を身につけ、「通常の3倍」を思わせるエースパイロット風の説明文を持つ。",
+      answer: "『機動戦士ガンダム』", dummies: ["『超時空要塞マクロス』", "『装甲騎兵ボトムズ』", "『銀河英雄伝説』"],
+      explain: "『機動戦士ガンダム』（1979年）の赤い彗星「シャア・アズナブル（少佐）」への直球オマージュです。"
+    },
+    {
+      id: 8, era: "60-70s", year: 1981, yearLabel: "1979年〜", peakAge: 12, evergreen: 0.26, fame: 0.92, in20: true,
+      genre: "culture", charName: "ネコ校長", rarity: "EX・イベント限定", img: "",
+      clue: "肩まで伸びた長髪をかき上げる仕草と、熱い説教口調が特徴の伝説の熱血教師風。",
+      answer: "『3年B組金八先生』", dummies: ["『GTO』", "『熱中時代』", "『ドラゴン桜』"],
+      explain: "武田鉄矢主演の国民的学園ドラマ『3年B組金八先生』（1979年放送開始）の坂本金八が元ネタです。"
+    },
+
+    // ---------- 1980年代（8問） ----------
+    {
+      id: 9, era: "80s", year: 1983, yearLabel: "1983年", peakAge: 10, evergreen: 0.12, fame: 0.72, in20: true,
+      genre: "anime", charName: "魔法少女ねこ", rarity: "レア", img: "",
+      clue: "紫色のボリュームある髪型に星型ステッキを持ち、普段の女の子からアイドル風に変身する昭和の魔法少女。",
+      answer: "『魔法の天使クリィミーマミ』", dummies: ["『美少女戦士セーラームーン』", "『カードキャプターさくら』", "『おジャ魔女どれみ』"],
+      explain: "ぴえろ魔法少女シリーズ第1作『魔法の天使クリィミーマミ』（1983年）の変身後の姿が元ネタ。世代差がくっきり出ます。"
+    },
+    {
+      id: 10, era: "80s", year: 1986, yearLabel: "1984年〜", peakAge: 10, evergreen: 0.60, fame: 0.96, in20: false,
+      genre: "anime", charName: "ネコ仙人", rarity: "EX・風雲にゃんこ塔報酬", img: "",
+      clue: "高い塔の頂上で待ち受ける白い猫の武術の達人。長い杖を振るって強敵を吹き飛ばす。",
+      answer: "『ドラゴンボール』", dummies: ["『らんま1/2』", "『忍たま乱太郎』", "『NARUTO -ナルト-』"],
+      explain: "『ドラゴンボール』（1984年〜）のカリン塔の頂上に住む「カリン様」が元ネタ。にゃんこ塔のボス設定もリンクしています。"
+    },
+    {
+      id: 11, era: "80s", year: 1986, yearLabel: "1985年〜", peakAge: 10, evergreen: 0.48, fame: 0.92, in20: false,
+      genre: "game", charName: "ネコボンバー", rarity: "EX・第3形態", img: "",
+      clue: "丸い白ヘルメット風の頭部を持ち、黒い爆弾を仕掛けて敵の動きを止めるアクション系。",
+      answer: "『ボンバーマン』", dummies: ["『ロックマン』", "『スーパーマリオブラザーズ』", "『パックマン』"],
+      explain: "1985年のファミコン版で一世を風靡したハドソンの名作アクション『ボンバーマン』が元ネタです。"
+    },
+    {
+      id: 12, era: "80s", year: 1986, yearLabel: "1985年", peakAge: 12, evergreen: 0.14, fame: 0.84, in20: true,
+      genre: "culture", charName: "鉄仮面ネコライオン", rarity: "EX・イベント限定", img: "",
+      clue: "顔に不気味な鉄仮面をかぶったセーラー服風の佇まい。80年代アイドル主演の学園アクションドラマ。",
+      answer: "『スケバン刑事II 少女鉄仮面伝説』", dummies: ["『スクール☆ウォーズ』", "『ビー・バップ・ハイスクール』", "『ごくせん』"],
+      explain: "南野陽子主演のTVドラマ『スケバン刑事II 少女鉄仮面伝説』（1985〜1986年）の2代目麻宮サキが元ネタです。"
+    },
+    {
+      id: 13, era: "80s", year: 1986, yearLabel: "1986年", peakAge: 10, evergreen: 0.62, fame: 0.96, in20: false,
+      genre: "anime", charName: "天空のネコ", rarity: "基本・ネコノトリ第3形態", img: "",
+      clue: "雲の上に浮かぶ巨大な城の姿になり、にゃんコンボ「スタジオニャブリ」の対象キャラにもなっている。",
+      answer: "『天空の城ラピュタ』", dummies: ["『風の谷のナウシカ』", "『ハウルの動く城』", "『魔女の宅急便』"],
+      explain: "スタジオジブリの名作『天空の城ラピュタ』（1986年）が元ネタ。幅広い世代に親しまれています。"
+    },
+    {
+      id: 14, era: "80s", year: 1987, yearLabel: "1987年", peakAge: 12, evergreen: 0.06, fame: 0.52, in20: true,
+      genre: "game", charName: "ワンダー・モモコ", rarity: "伝説レア", img: "",
+      clue: "ステージ上で変身して戦うアイドルヒーロー。名前も必殺の波動攻撃もナムコの80年代アクションに直結。",
+      answer: "『ワンダーモモ』", dummies: ["『ワルキューレの伝説』", "『アテナ』", "『夢工場ドキドキパニック』"],
+      explain: "ナムコのアーケードアクションゲーム『ワンダーモモ』（1987年）への直球オマージュ。知っていればかなりの80sゲーム通！"
+    },
+    {
+      id: 15, era: "80s", year: 1988, yearLabel: "1988年", peakAge: 11, evergreen: 0.10, fame: 0.84, in20: true,
+      genre: "culture", charName: "ネコフラワー", rarity: "レア（扉を開けて入手）", img: "",
+      clue: "サングラスをかけた植木鉢の花が、音に反応してくねくねとリズムよく踊りだす大ヒット玩具。",
+      answer: "『フラワーロック』", dummies: ["『たまごっち』", "『ルービックキューブ』", "『ファービー』"],
+      explain: "1988年にタカラから発売され社会現象となった音感センサー玩具『フラワーロック』が元ネタ。80年代判別の超強力アンカーです。"
+    },
+    {
+      id: 16, era: "80s", year: 1989, yearLabel: "1988年", peakAge: 14, evergreen: 0.25, fame: 0.78, in20: false,
+      genre: "movie", charName: "ネコチャッピー", rarity: "レア・イベント限定", img: "",
+      clue: "オーバーオールを着た可愛らしい人形…のはずが、邪悪な目つきで刃物を振り回す恐怖の殺人人形。",
+      answer: "『チャイルド・プレイ』", dummies: ["『アナベル 死霊館の人形』", "『13日の金曜日』", "『エルム街の悪夢』"],
+      explain: "ホラー映画『チャイルド・プレイ』（1988年・日本公開1989年）の殺人人形「チャッキー」が元ネタです。"
+    },
+
+    // ---------- 1990年代（8問） ----------
+    {
+      id: 17, era: "90s", year: 1991, yearLabel: "1991年", peakAge: 11, evergreen: 0.24, fame: 0.84, in20: false,
+      genre: "game", charName: "暗黒ネコ", rarity: "基本・バトルネコ第3形態", img: "",
+      clue: "漆黒の鎧と兜に身を包み、赤いマントを翻して戦う「暗黒騎士」風の姿。",
+      answer: "『ファイナルファンタジーIV』", dummies: ["『ドラゴンクエストIII』", "『ロマンシング サ・ガ』", "『ファイアーエムブレム 暗黒竜と光の剣』"],
+      explain: "『ファイナルファンタジーIV』（1991年・SFC）の主人公セシルが物語冒頭に就いている「暗黒騎士」が元ネタです。"
+    },
+    {
+      id: 18, era: "90s", year: 1992, yearLabel: "1992年", peakAge: 11, evergreen: 0.34, fame: 0.88, in20: false,
+      genre: "game", charName: "ネコメダル王", rarity: "EXキャラ", img: "",
+      clue: "豪華な王冠をかぶり「ちいさなメダル」を集める王様風の説明文。攻撃モーションでは伝説の剣も登場。",
+      answer: "『ドラゴンクエストV 天空の花嫁』", dummies: ["『MOTHER2 ギーグの逆襲』", "『桃太郎伝説』", "『トルネコの大冒険』"],
+      explain: "『ドラゴンクエストV』（1992年）などで「ちいさなメダル」と景品を交換してくれる「メダル王」が元ネタです。"
+    },
+    {
+      id: 19, era: "90s", year: 1995, yearLabel: "1994〜1995年", peakAge: 14, evergreen: 0.14, fame: 0.80, in20: true,
+      genre: "game", charName: "幼馴染にゃん子", rarity: "EX・季節限定", img: "",
+      clue: "赤いカチューシャをつけた優等生の幼馴染キャラ。伝説の樹の下での告白を思わせる学園恋愛設定。",
+      answer: "『ときめきメモリアル』", dummies: ["『同級生』", "『センチメンタルグラフティ』", "『サクラ大戦』"],
+      explain: "恋愛シミュレーションの金字塔『ときめきメモリアル』（1994年PCE／1995年PS）のヒロイン・藤崎詩織風のオマージュです。"
+    },
+    {
+      id: 20, era: "90s", year: 1995, yearLabel: "1995年", peakAge: 12, evergreen: 0.28, fame: 0.86, in20: true,
+      genre: "game", charName: "クロノストリガー", rarity: "超激レア・第2形態", img: "",
+      clue: "時空を操り、敵の動きを止める力を持つ女神キャラの第2形態名。SFC黄金期を代表する時空冒険RPGにちなむ。",
+      answer: "『クロノ・トリガー』", dummies: ["『聖剣伝説2』", "『ゼノギアス』", "『ファイナルファンタジーVI』"],
+      explain: "1995年発売のSFC名作RPG『クロノ・トリガー』そのままの第2形態名。90年代ゲーム世代には即答レベルの元ネタです。"
+    },
+    {
+      id: 21, era: "90s", year: 1997, yearLabel: "1997年", peakAge: 14, evergreen: 0.10, fame: 0.62, in20: true,
+      genre: "game", charName: "ネコずきんミーニャ", rarity: "EX・レジェンドキャラ", img: "",
+      clue: "可愛い赤ずきん姿なのに巨大なバズーカ砲をぶっ放し、周囲の森の動物たちが怯えている。",
+      answer: "『ヴァンパイアセイヴァー』", dummies: ["『ストリートファイターIII』", "『ギルティギア』", "『サムライスピリッツ』"],
+      explain: "カプコンの格闘ゲーム『ヴァンパイアセイヴァー』（1997年）の赤ずきん暗殺者「バレッタ」が元ネタです。"
+    },
+    {
+      id: 22, era: "90s", year: 1997, yearLabel: "1997年", peakAge: 11, evergreen: 0.56, fame: 0.94, in20: false,
+      genre: "anime", charName: "ネコダラボッチ", rarity: "基本・巨神ネコ第3形態", img: "",
+      clue: "夜空の星を宿したような半透明の巨大な身体を持ち、静かに歩み寄って衝撃波を放つ。",
+      answer: "『もののけ姫』", dummies: ["『千と千尋の神隠し』", "『となりのトトロ』", "『崖の上のポニョ』"],
+      explain: "『もののけ姫』（1997年）のシシ神の夜の姿「デイダラボッチ」が元ネタです。"
+    },
+    {
+      id: 23, era: "90s", year: 1998, yearLabel: "1998年", peakAge: 13, evergreen: 0.42, fame: 0.92, in20: false,
+      genre: "movie", charName: "ねこTV", rarity: "激レア・第2形態", img: "",
+      clue: "砂嵐が映るブラウン管テレビの画面から、長い黒髪の怨霊が這い出して攻撃する。",
+      answer: "『リング』", dummies: ["『呪怨』", "『着信アリ』", "『エクソシスト』"],
+      explain: "ジャパニーズホラーの代表作『リング』（1998年）の山村貞子がブラウン管から這い出る名シーンが元ネタです。"
+    },
+    {
+      id: 24, era: "90s", year: 1999, yearLabel: "1999年", peakAge: 9, evergreen: 0.24, fame: 0.94, in20: true,
+      genre: "culture", charName: "にゃんこ3兄弟", rarity: "EXキャラ", img: "",
+      clue: "串に刺さった3つの丸い体が並び、CD出荷300万枚超の空前の社会現象を巻き起こした童謡。",
+      answer: "『だんご3兄弟』", dummies: ["『おさかな天国』", "『パプリカ』", "『およげ！たいやきくん』"],
+      explain: "1999年にNHK『おかあさんといっしょ』から社会現象となった『だんご3兄弟』が元ネタです。"
+    },
+
+    // ---------- 2000年代（8問） ----------
+    {
+      id: 25, era: "00s", year: 2000, yearLabel: "2000〜2001年", peakAge: 12, evergreen: 0.14, fame: 0.88, in20: true,
+      genre: "culture", charName: "ねこ葉っぱ", rarity: "EXキャラ", img: "",
+      clue: "緑の葉っぱ1枚だけを身につけ、「YATTA!」と陽気に踊り狂う伝説のお笑いコントユニット。",
+      answer: "『笑う犬の冒険（はっぱ隊）』", dummies: ["『ドリフ大爆笑』", "『めちゃ×2イケてるッ！』", "『ダウンタウンのごっつええ感じ』"],
+      explain: "フジテレビ『笑う犬の冒険』から誕生し2000〜2001年に大流行した「はっぱ隊」が元ネタ。平成中期世代の直撃枠です。"
+    },
+    {
+      id: 26, era: "00s", year: 2003, yearLabel: "2001〜2005年", peakAge: 10, evergreen: 0.36, fame: 0.88, in20: false,
+      genre: "game", charName: "ネコはにわ", rarity: "EXキャラ", img: "",
+      clue: "埴輪（はにわ）の姿をしており、図鑑の説明文に「留守番が得意」と書かれている。",
+      answer: "『どうぶつの森』シリーズ", dummies: ["『牧場物語』シリーズ", "『ゼルダの伝説』シリーズ", "『ピクミン』シリーズ"],
+      explain: "GC・DS期の『どうぶつの森』で家の前に立ちセーブを担当していた「るすばんハニワくん」が元ネタです。"
+    },
+    {
+      id: 27, era: "00s", year: 2003, yearLabel: "2003年〜", peakAge: 13, evergreen: 0.44, fame: 0.90, in20: false,
+      genre: "movie", charName: "ニャック・スパロウ", rarity: "レア・ねこ海賊第3形態", img: "",
+      clue: "赤いバンダナにドレッドヘア、独特の名前を持つ破天荒なカリブ海の海賊。",
+      answer: "『パイレーツ・オブ・カリビアン』", dummies: ["『フック』", "『トレジャー・プラネット』", "『グーニーズ』"],
+      explain: "ディズニーの大ヒット映画『パイレーツ・オブ・カリビアン』（2003年〜）のジャック・スパロウが元ネタです。"
+    },
+    {
+      id: 28, era: "00s", year: 2004, yearLabel: "2003年〜", peakAge: 9, evergreen: 0.44, fame: 0.90, in20: false,
+      genre: "culture", charName: "ちびネコライオン", rarity: "EX・第3形態", img: "",
+      clue: "たてがみが丸い8つの玉が連なった美味しそうなドーナツ状になっている、あの人気店のマスコット。",
+      answer: "『ポン・デ・ライオン（ミスタードーナツ）』", dummies: ["『ペコちゃん（不二家）』", "『カーネル・サンダース（KFC）』", "『ドナルド（マクドナルド）』"],
+      explain: "ミスタードーナツのマスコット『ポン・デ・ライオン』（2003年登場）が元ネタです。"
+    },
+    {
+      id: 29, era: "00s", year: 2004, yearLabel: "2004年", peakAge: 11, evergreen: 0.34, fame: 0.94, in20: true,
+      genre: "culture", charName: "ネコ舞踊ゴージャス", rarity: "EX・イベント限定", img: "",
+      clue: "まぶしい金色の着物姿で腰元ダンサー風のノリをまとい、「オレ！」と豪華絢爛に踊る大ヒットサンバ曲。",
+      answer: "『マツケンサンバII』", dummies: ["『恋するフォーチュンクッキー』", "『U.S.A.』", "『紅蓮華』"],
+      explain: "2004年に社会現象となった松平健『マツケンサンバII』が元ネタです。"
+    },
+    {
+      id: 30, era: "00s", year: 2006, yearLabel: "2005〜2009年", peakAge: 13, evergreen: 0.12, fame: 0.72, in20: true,
+      genre: "anime", charName: "亡者探偵ヴィグラー", rarity: "超激レア", img: "",
+      clue: "ダークな雰囲気をまとう人外の探偵。人間の「謎」を糧にするようなミステリアスな衣装と設定を持つ。",
+      answer: "『魔人探偵脳噛ネウロ』", dummies: ["『名探偵コナン』", "『金田一少年の事件簿』", "『黒執事』"],
+      explain: "週刊少年ジャンプで2005〜2009年に連載された『魔人探偵脳噛ネウロ』が元ネタ。2000年代ジャンプ世代の強烈な目印です。"
+    },
+    {
+      id: 31, era: "00s", year: 2008, yearLabel: "2008年", peakAge: 10, evergreen: 0.24, fame: 0.86, in20: false,
+      genre: "game", charName: "ネコスーパーカー", rarity: "EXキャラ", img: "",
+      clue: "アヒルのような愛嬌ある小型バイク「クアッカー」に似たマシンに乗り、猛スピードで突撃するレース系。",
+      answer: "『マリオカートWii』", dummies: ["『F-ZERO X』", "『カービィのエアライド』", "『グランツーリスモ4』"],
+      explain: "2008年発売の『マリオカートWii』に登場する名物バイク「クアッカー」似の外見・挙動が元ネタです。"
+    },
+    {
+      id: 32, era: "00s", year: 2008, yearLabel: "2008年", peakAge: 11, evergreen: 0.16, fame: 0.80, in20: true,
+      genre: "game", charName: "ねこカブ農家", rarity: "EX・第2形態", img: "",
+      clue: "リズムに合わせて地面を踏みしめながら移動し、テンポよくカブを引き抜いて攻撃するDS音楽ゲームのミニゲーム。",
+      answer: "『リズム天国ゴールド』", dummies: ["『太鼓の達人』", "『メイド イン ワリオ』", "『天穂のサクナヒメ』"],
+      explain: "ニンテンドーDS『リズム天国ゴールド』（2008年）のステージ「ドッスン農園」のモーションがそのまま再現されています。"
+    },
+
+    // ---------- 2010〜2020年代（8問） ----------
+    {
+      id: 33, era: "10-20s", year: 2011, yearLabel: "2011年", peakAge: 16, evergreen: 0.10, fame: 0.60, in20: false,
+      genre: "game", charName: "ネコックマンケン", rarity: "レア・第3形態", img: "",
+      clue: "説明文に「もりのクマ先生 of THE END」と書かれ、ゾンビ化した街で戦うPS3アクション作品をもじっている。",
+      answer: "『龍が如く OF THE END』", dummies: ["『バイオハザード6』", "『デッドライジング2』", "『The Last of Us』"],
+      explain: "2011年発売のPS3ソフト『龍が如く OF THE END』が説明文・ゾンビ化設定の元ネタです。"
+    },
+    {
+      id: 34, era: "10-20s", year: 2014, yearLabel: "2013〜2014年", peakAge: 9, evergreen: 0.16, fame: 0.92, in20: true,
+      genre: "game", charName: "召喚少年サトル", rarity: "超激レア", img: "",
+      clue: "腕につけた不思議な時計型アイテムをかざして、見えない存在を呼び出して戦う小学生風の少年。",
+      answer: "『妖怪ウォッチ』", dummies: ["『デジモンワールド』", "『イナズマイレブン』", "『ダンボール戦機』"],
+      explain: "2013年発売・2014年に子どもたちの間で大流行した『妖怪ウォッチ』の主人公・天野ケータ風の容姿と召喚動作が元ネタ。若年層判別の要です。"
+    },
+    {
+      id: 35, era: "10-20s", year: 2015, yearLabel: "2015年", peakAge: 12, evergreen: 0.24, fame: 0.80, in20: false,
+      genre: "movie", charName: "ネコサーチMkII", rarity: "レア・第2形態", img: "",
+      clue: "丸い球体ボディの上にドーム型の頭部が乗ってコロコロ転がる、オレンジと白の可愛いドロイド風。",
+      answer: "『スター・ウォーズ／フォースの覚醒（BB-8）』", dummies: ["『ベイマックス』", "『ウォーリー（WALL・E）』", "『トランスフォーマー』"],
+      explain: "2015年公開の『スター・ウォーズ／フォースの覚醒』で初登場した球体ドロイド「BB-8」が元ネタです。"
+    },
+    {
+      id: 36, era: "10-20s", year: 2016, yearLabel: "2015〜2016年", peakAge: 14, evergreen: 0.08, fame: 0.56, in20: false,
+      genre: "game", charName: "ネコオドラマンサー", rarity: "レア・第3形態", img: "",
+      clue: "英名「Necro-Dancer Cat」。音楽のビートに合わせて踊りながらダンジョンを探索するインディーゲームのもじり。",
+      answer: "『クリプト・オブ・ネクロダンサー』", dummies: ["『Undertale（アンダーテール）』", "『Cuphead（カップヘッド）』", "『Hollow Knight』"],
+      explain: "ビートに合わせて動くローグライク『クリプト・オブ・ネクロダンサー』（2015〜2016年日本版）が名称・踊り設定の元ネタです。"
+    },
+    {
+      id: 37, era: "10-20s", year: 2017, yearLabel: "2017年", peakAge: 12, evergreen: 0.28, fame: 0.90, in20: true,
+      genre: "game", charName: "土偶戦士ドグ丸", rarity: "EX・レジェンドキャラ", img: "",
+      clue: "古代の遺物のような姿から、赤いレーザー照準でロックオンした後に青い爆発ビームを放つ攻撃演出。",
+      answer: "『ゼルダの伝説 ブレス オブ ザ ワイルド』", dummies: ["『スプラトゥーン2』", "『ゼノブレイド2』", "『大乱闘スマッシュブラザーズ SPECIAL』"],
+      explain: "Switchローンチ作『ゼルダの伝説 ブレス オブ ザ ワイルド』（2017年）の古代兵器「ガーディアン」の照準＆ビーム演出が元ネタです。"
+    },
+    {
+      id: 38, era: "10-20s", year: 2018, yearLabel: "2018年〜（アニメ）", peakAge: 13, evergreen: 0.22, fame: 0.84, in20: true,
+      genre: "anime", charName: "ネコスライム", rarity: "EXキャラ", img: "",
+      clue: "ぷるぷるのスライム姿で、図鑑の説明文が「転生したら〜だった件」を思わせる異世界転生ネタになっている。",
+      answer: "『転生したらスライムだった件』", dummies: ["『この素晴らしい世界に祝福を！』", "『Re:ゼロから始める異世界生活』", "『オーバーロード』"],
+      explain: "2018年にアニメ化され大ヒットした『転生したらスライムだった件』が説明文の言い回しの元ネタです。"
+    },
+    {
+      id: 39, era: "10-20s", year: 2019, yearLabel: "2019年", peakAge: 11, evergreen: 0.22, fame: 0.88, in20: false,
+      genre: "game", charName: "帝獣ガルディアン", rarity: "超激レア", img: "",
+      clue: "顔の周りを重厚な盾（たて）のようなたてがみで覆った、伝説の獣を思わせる堂々たるシルエット。",
+      answer: "『ポケットモンスター ソード・シールド』", dummies: ["『モンスターハンター：ワールド』", "『ファイアーエムブレム 風花雪月』", "『星のカービィ ディスカバリー』"],
+      explain: "2019年発売のSwitchソフト『ポケットモンスター ソード・シールド』の伝説のポケモン「ザマゼンタ」風の盾たてがみが元ネタです。"
+    },
+    {
+      id: 40, era: "10-20s", year: 2022, yearLabel: "2022年", peakAge: 13, evergreen: 0.16, fame: 0.82, in20: true,
+      genre: "game", charName: "超猿獣ルーザ", rarity: "敵／味方（超獣シリーズ）", img: "",
+      clue: "巨大なゴリラ型の体に苔や岩をまとった超獣。両腕に異なる属性エネルギーを宿す狩猟アクションの看板モンスター風。",
+      answer: "『モンスターハンターライズ：サンブレイク』", dummies: ["『ELDEN RING（エルデンリング）』", "『原神』", "『ゴッドイーター3』"],
+      explain: "2022年発売の『モンスターハンターライズ：サンブレイク』に登場する剛纏獣「ガランゴルム」が容姿の元ネタです。"
+    }
+  ];
+
+  /* =========================
+     効果音エンジン（Web Audio API）
+     ========================= */
+  const SoundFX = {
+    ctx: null,
+    enabled: true,
+    init() {
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) this.ctx = new AudioCtx();
+      }
+      if (this.ctx && this.ctx.state === "suspended") {
+        this.ctx.resume().catch(() => {});
+      }
+    },
+    tone(freq, offset, dur, type, vol) {
+      if (!this.enabled) return;
+      try {
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime + offset;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type || "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(vol || 0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      } catch (_) {}
+    },
+    playTap() {
+      this.tone(540, 0, 0.06, "sine", 0.08);
+    },
+    playUnknown() {
+      this.tone(380, 0, 0.07, "sine", 0.06);
+    },
+    playReveal() {
+      [523, 659, 784, 1046].forEach((f, i) => {
+        this.tone(f, i * 0.085, i === 3 ? 0.34 : 0.12, "triangle", 0.12);
+      });
+    }
+  };
+
+  /* =========================
+     状態管理・DOM参照
+     ========================= */
+  const state = {
+    screen: "title",
+    mode: "20", // "20" or "40"
+    queue: [],
+    optionsByQId: {}, // 各問のシャッフル済み4択を保持（前へ戻っても並びがぶれない）
+    answers: {},      // { [qId]: { type: "choice"|"unknown", text: string, isCorrect: boolean } }
+    currentIndex: 0,
+    isTransitioning: false,
+    last20Snapshot: null,
+    currentResult: null,
+    reviewFilter: "all"
+  };
+
+  const screens = {
+    title: document.getElementById("screen-title"),
+    quiz: document.getElementById("screen-quiz"),
+    loading: document.getElementById("screen-loading"),
+    result: document.getElementById("screen-result")
+  };
+
+  document.querySelectorAll(".js-year-badge").forEach(el => {
+    el.textContent = `${CURRENT_YEAR}年基準`;
+  });
+
+  /* =========================
+     ユーティリティ
+     ========================= */
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function clamp(v, lo, hi) {
+    return Math.min(hi, Math.max(lo, v));
+  }
+
+  function toWareki(year) {
+    const y = Math.round(year);
+    if (y <= 1988) return `昭和${y - 1925}年`;
+    if (y === 1989) return "昭和64年／平成元年";
+    if (y <= 2018) return `平成${y - 1988}年`;
+    if (y === 2019) return "平成31年／令和元年";
+    return `令和${y - 2018}年`;
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  function switchScreen(name) {
+    state.screen = name;
+    Object.keys(screens).forEach(k => {
+      screens[k].classList.toggle("active", k === name);
+    });
+    const topbar = document.getElementById("topbar");
+    if (topbar) {
+      topbar.classList.toggle("hidden", name === "title");
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* =========================
+     ベイズ年代推定エンジン
+     （4択正誤＋「わからない」の3アウトカム × 生まれ年 × カルチャー吸収3類型）
+     ========================= */
+  function outcomeProbs(ageAtPeak, q, style) {
+    const a = ageAtPeak;
+    const p = q.peakAge;
+    const eg = q.evergreen;
+    const fame = q.fame;
+
+    // 生まれ年より前の作品に対する後追い認知率
+    const styleRetroScale = style === "wide" ? 1.32 : (style === "focused" ? 0.85 : 0.58);
+    const retroBase = (0.04 + 0.52 * eg) * styleRetroScale * Math.exp(Math.min(0, a) / 26);
+
+    let knowProb = 0;
+
+    if (a < -2) {
+      knowProb = retroBase;
+    } else if (a < 4) {
+      const frac = (a + 2) / 6;
+      const youngEdge = (0.20 + 0.45 * fame) * (style === "light" ? 0.62 : 1.0);
+      knowProb = retroBase + (youngEdge - retroBase) * frac;
+    } else {
+      let bell = 0;
+      if (style === "focused") {
+        // 青春期・子ども時代直撃型（ピークの前後で鋭く反応）
+        const sigma = a >= p ? 8.8 : 4.2;
+        bell = Math.exp(-0.5 * Math.pow((a - p) / sigma, 2));
+        knowProb = Math.max(retroBase * 0.9, (0.24 + 0.66 * fame) * bell + 0.14 * eg);
+      } else if (style === "wide") {
+        // 生涯カルチャー通型（生まれる前の作品は落ちるが、大人になってからも幅広く吸収）
+        const sigma = a >= p ? 24.0 : 4.5;
+        bell = Math.exp(-0.5 * Math.pow((a - p) / sigma, 2));
+        // 妖怪ウォッチ等のキッズ特化枠は大人では減衰を強める
+        const kidPenalty = (p <= 9 && a > 18) ? Math.exp(-0.5 * Math.pow((a - 16) / 10.0, 2)) : 1.0;
+        knowProb = Math.max(retroBase, (0.30 + 0.62 * fame) * bell * kidPenalty + 0.18 * eg);
+      } else {
+        // ライト層（定番ヒット中心）
+        const sigma = a >= p ? 9.5 : 4.8;
+        bell = Math.exp(-0.5 * Math.pow((a - p) / sigma, 2));
+        knowProb = Math.max(retroBase * 0.7, (0.12 + 0.52 * Math.pow(fame, 1.4)) * bell + 0.12 * eg);
+      }
+    }
+
+    knowProb = clamp(knowProb, 0.03, 0.94);
+
+    // 知らない場合に勘で4択に挑む率（残りは「わからない」を押す）
+    const guessRate = 0.44;
+    const pCorrect = knowProb * 0.96 + (1 - knowProb) * guessRate * 0.25;
+    const pWrong   = knowProb * 0.03 + (1 - knowProb) * guessRate * 0.75;
+    const pUnknown = knowProb * 0.01 + (1 - knowProb) * (1 - guessRate);
+
+    return {
+      ok: clamp(pCorrect, 1e-4, 1),
+      ng: clamp(pWrong, 1e-4, 1),
+      unk: clamp(pUnknown, 1e-4, 1)
+    };
+  }
+
+  function runAgeDiagnosis(qList, answers) {
+    const birthYears = [];
+    for (let y = MIN_BIRTH_YEAR; y <= MAX_BIRTH_YEAR; y++) birthYears.push(y);
+
+    const styles = ["focused", "wide", "light"];
+    const stylePriors = { focused: 0.50, wide: 0.30, light: 0.20 };
+
+    const logPost = styles.map(() => new Array(birthYears.length).fill(0));
+    let maxLp = -Infinity;
+
+    styles.forEach((st, si) => {
+      birthYears.forEach((by, bi) => {
+        let lp = Math.log(stylePriors[st]);
+        for (const q of qList) {
+          const ans = answers[q.id];
+          const outcomeKey = !ans || ans.type === "unknown"
+            ? "unk"
+            : (ans.isCorrect ? "ok" : "ng");
+          const probs = outcomeProbs(q.year - by, q, st);
+          // 時代限定色が高い問題ほど年代推定への寄与重みを高くする
+          const eraWeight = 1.0 - 0.38 * q.evergreen;
+          lp += eraWeight * Math.log(probs[outcomeKey]);
+        }
+        logPost[si][bi] = lp;
+        if (lp > maxLp) maxLp = lp;
+      });
+    });
+
+    let totalMass = 0;
+    const post = logPost.map(row => row.map(lp => {
+      const val = Math.exp(lp - maxLp);
+      totalMass += val;
+      return val;
+    }));
+
+    const byPost = birthYears.map((_, bi) => {
+      let s = 0;
+      for (let si = 0; si < styles.length; si++) s += post[si][bi];
+      return s / totalMass;
+    });
+
+    const stPost = {};
+    styles.forEach((st, si) => {
+      stPost[st] = post[si].reduce((acc, v) => acc + v, 0) / totalMass;
+    });
+
+    let meanBy = 0;
+    birthYears.forEach((by, bi) => { meanBy += by * byPost[bi]; });
+    let variance = 0;
+    birthYears.forEach((by, bi) => { variance += Math.pow(by - meanBy, 2) * byPost[bi]; });
+    const stdBy = Math.sqrt(variance);
+
+    // 5年代別の集計および全体正誤カウント
+    let okCount = 0, ngCount = 0, unkCount = 0;
+    const eraStats = ERAS.map(e => ({ ...e, total: 0, ok: 0, ng: 0, unk: 0, pct: 0 }));
+    const eraMap = {};
+    eraStats.forEach(e => { eraMap[e.key] = e; });
+
+    for (const q of qList) {
+      const ans = answers[q.id];
+      const es = eraMap[q.era];
+      es.total++;
+      if (!ans || ans.type === "unknown") {
+        unkCount++;
+        es.unk++;
+      } else if (ans.isCorrect) {
+        okCount++;
+        es.ok++;
+      } else {
+        ngCount++;
+        es.ng++;
+      }
+    }
+
+    eraStats.forEach(es => {
+      es.pct = es.total > 0 ? Math.round((es.ok / es.total) * 100) : 0;
+    });
+
+    const isLowData = okCount <= 1;
+    const peakEra = [...eraStats].sort((a, b) => (b.pct - a.pct) || (b.ok - a.ok))[0];
+
+    let bestStyle = styles[0];
+    if (isLowData) {
+      bestStyle = "unknown";
+    } else {
+      for (const st of styles) {
+        if (stPost[st] > stPost[bestStyle]) bestStyle = st;
+      }
+    }
+
+    const estBy = Math.round(meanBy);
+    const estAge = CURRENT_YEAR - estBy;
+    const lowAge = Math.max(10, Math.round(CURRENT_YEAR - (meanBy + stdBy)));
+    const highAge = Math.min(CURRENT_YEAR - MIN_BIRTH_YEAR, Math.round(CURRENT_YEAR - (meanBy - stdBy)));
+
+    let confidence = Math.round(clamp(96 - stdBy * 7.8, 32, 95));
+    if (isLowData) confidence = 15;
+    else if (okCount <= 3) confidence = Math.min(confidence, 48);
+
+    const persona = buildGenerationPersona(estBy, bestStyle, isLowData, okCount, qList.length, peakEra);
+
+    return {
+      mode: qList.length <= 20 ? "20" : "40",
+      qCount: qList.length,
+      birthYears,
+      byPost,
+      stPost,
+      meanBy,
+      estBy,
+      estAge,
+      stdBy,
+      lowAge,
+      highAge,
+      confidence,
+      bestStyle,
+      isLowData,
+      counts: { okCount, ngCount, unkCount },
+      eraStats,
+      peakEra,
+      persona
+    };
+  }
+
+  /* =========================
+     世代称号＆カスタム猫SVG
+     ========================= */
+  function buildGenerationPersona(estBy, style, isLowData, okCount, totalQ, peakEra) {
+    const styleLabels = {
+      focused: "直撃世代クッキリ型",
+      wide: "時代縦断・博識オタク型",
+      light: "定番ヒット中心・ライト型",
+      unknown: "未知数・データ不足タイプ"
+    };
+
+    if (isLowData) {
+      return {
+        styleLabel: styleLabels.unknown,
+        tier: "測定保留！？ 謎の旅人にゃんこ",
+        nickname: "年代不詳のミステリアスにゃんこ",
+        comment: "元ネタが一致した問題が非常に少なかったため、年代推定を見送りました。下の答え合わせを見てから40問フル診断にもぜひ挑戦してみてください！",
+        catType: "sleepy"
+      };
+    }
+
+    let tier, nickname, comment, catType;
+    if (estBy <= 1974) {
+      tier = "昭和レジェンド・伝説レア級";
+      nickname = "昭和テレビ＆映画黄金期の大帝にゃんこ";
+      comment = "1970〜80年代の特撮・ロボットアニメ・名作ドラマの記憶が色濃い大ベテラン世代！『にゃんこ大戦争』に仕込まれた渋すぎる昭和ネタを最も味わい尽くせる層です。";
+      catType = "king";
+    } else if (estBy <= 1982) {
+      tier = "80sファミコン＆バブル・超激レア級";
+      nickname = "8bit＆昭和末期カルチャーの英雄にゃんこ";
+      comment = "ファミコンや80年代後半の玩具・アニメ・ドラマブームをど真ん中で浴びた世代！『フラワーロック』や『スケバン刑事II』級の元ネタにニヤリとできる解像度です。";
+      catType = "shades";
+    } else if (estBy <= 1991) {
+      tier = "90s平成初期黄金期・激レア級";
+      nickname = "SFC・格ゲー・平成カルチャーの勇者にゃんこ";
+      comment = "スーパーファミコンや90年代のゲーム・ホラー・テレビ黄金期が鮮明に刻まれた世代。『クロノ・トリガー』や『はっぱ隊』『だんご3兄弟』など平成の空気感が抜群に反応しています。";
+      catType = "hero";
+    } else if (estBy <= 2000) {
+      tier = "00s DS＆Wii直撃・レア級";
+      nickname = "平成中期＆携帯機ブーム世代にゃんこ";
+      comment = "DS・Wiiや2000年代のバラエティ・ジャンプ作品・ディズニー映画をリアルタイムで楽しんだ世代！レトロ定番から最新ゲームまで橋渡しできるバランス感覚の持ち主です。";
+      catType = "happy";
+    } else {
+      tier = "10〜20s Switch＆令和新星・EX級";
+      nickname = "妖怪＆オープンワールド世代の新星にゃんこ";
+      comment = "3DS『妖怪ウォッチ』からNintendo Switch大作、異世界アニメまで現代カルチャーを真っ直ぐ浴びたデジタルネイティブ世代！最新のにゃんこオマージュへの反応が抜群です。";
+      catType = "star";
+    }
+
+    if (style === "wide" && okCount >= Math.ceil(totalQ * 0.65)) {
+      comment += " さらに複数の時代をまたいで元ネタを見抜く「時代縦断の博識タイプ」の傾向も強く表れています！";
+    } else if (style === "focused") {
+      comment += ` 特に「${peakEra.short}」への反応が際立っており、世代の輪郭がとてもはっきり出ました。`;
+    }
+
+    return {
+      styleLabel: styleLabels[style] || styleLabels.focused,
+      tier,
+      nickname,
+      comment,
+      catType
+    };
+  }
+
+  function getResultCatSvg(type) {
+    const extras = {
+      king: `<path d="M32 22 L38 8 L50 18 L62 8 L68 22 Z" fill="#F5A623" stroke="#1B1C1D" stroke-width="3" stroke-linejoin="round"/>`,
+      shades: `<rect x="28" y="47" width="18" height="10" rx="3" fill="#1B1C1D"/><rect x="54" y="47" width="18" height="10" rx="3" fill="#1B1C1D"/><line x1="46" y1="51" x2="54" y2="51" stroke="#1B1C1D" stroke-width="3"/>`,
+      hero: `<path d="M22 36 Q50 26 78 36" fill="none" stroke="#E5484D" stroke-width="6" stroke-linecap="round"/>`,
+      happy: `<circle cx="30" cy="60" r="4" fill="#FFB3B8"/><circle cx="70" cy="60" r="4" fill="#FFB3B8"/>`,
+      star: `<polygon points="78,16 81,23 89,23 83,28 85,35 78,31 71,35 73,28 67,23 75,23" fill="#F5A623" stroke="#1B1C1D" stroke-width="2"/>`,
+      sleepy: `<text x="72" y="28" font-size="16" font-weight="900" fill="#5A5E63">Zzz</text>`
+    };
+    const eyes = type === "shades"
+      ? ""
+      : type === "sleepy"
+        ? `<path d="M33 54 Q38 58 43 54 M57 54 Q62 58 67 54" fill="none" stroke="#1B1C1D" stroke-width="3" stroke-linecap="round"/>`
+        : `<circle cx="38" cy="54" r="3.6" fill="#1B1C1D"/><circle cx="62" cy="54" r="3.6" fill="#1B1C1D"/>`;
+
+    return `
+      <svg width="86" height="86" viewBox="0 0 100 100" style="display:block;margin:0 auto 4px;" aria-hidden="true">
+        <path d="M22 40 L26 19 L42 31 Q50 29 58 31 L74 19 L78 40 C85 48 84 65 76 74 C68 82 59 85 50 85 C41 85 32 82 24 74 C16 65 15 48 22 40 Z" fill="#FFFFFF" stroke="#1B1C1D" stroke-width="4" stroke-linejoin="round"/>
+        ${eyes}
+        <path d="M43 62 Q47 67 50 63 Q53 67 57 62" fill="none" stroke="#1B1C1D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        ${extras[type] || ""}
+      </svg>
+    `;
+  }
+
+  /* =========================
+     診断フロー制御（正誤非表示・スムーズ遷移）
+     ========================= */
+  function buildOptionsForQuestion(q) {
+    if (!state.optionsByQId[q.id]) {
+      state.optionsByQId[q.id] = shuffle([
+        { text: q.answer, isCorrect: true },
+        ...q.dummies.map(d => ({ text: d, isCorrect: false }))
+      ]);
+    }
+    return state.optionsByQId[q.id];
+  }
+
+  function startDiagnosis(mode) {
+    state.mode = mode;
+    state.last20Snapshot = null;
+    state.answers = {};
+    state.optionsByQId = {};
+    state.isTransitioning = false;
+
+    const base = mode === "20" ? QUESTIONS.filter(q => q.in20) : [...QUESTIONS];
+    state.queue = shuffle(base);
+    state.currentIndex = 0;
+
+    switchScreen("quiz");
+    renderQuestion();
+  }
+
+  function upgradeTo40() {
+    if (!state.currentResult || state.mode !== "20") return;
+    state.last20Snapshot = {
+      estAge: state.currentResult.estAge,
+      estBy: state.currentResult.estBy,
+      stdBy: state.currentResult.stdBy,
+      lowAge: state.currentResult.lowAge,
+      highAge: state.currentResult.highAge
+    };
+    const remaining = QUESTIONS.filter(q => !q.in20);
+    const orderedRem = shuffle(remaining);
+    state.mode = "40";
+    state.queue = [...state.queue, ...orderedRem];
+    state.currentIndex = 20;
+    state.isTransitioning = false;
+
+    switchScreen("quiz");
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = state.queue[state.currentIndex];
+    const total = state.queue.length;
+    const idx = state.currentIndex;
+    const remQ = total - idx;
+    const remMin = Math.max(1, Math.ceil((remQ * 5) / 60));
+
+    document.getElementById("quizModePill").textContent =
+      state.mode === "20" ? "クイック20問診断" : "精密40問フル診断";
+    document.getElementById("quizCounter").textContent = `Q${idx + 1} / ${total}（残り約${remMin}分）`;
+    document.getElementById("progressFill").style.width = `${Math.round((idx / total) * 100)}%`;
+
+    const g = GENRES[q.genre];
+    const genreBadge = document.getElementById("qGenreBadge");
+    genreBadge.textContent = g.label;
+    genreBadge.className = `q-badge ${g.badgeClass}`;
+    document.getElementById("qRarityBadge").textContent = q.rarity;
+    document.getElementById("qCharName").textContent = q.charName;
+
+    // キャラ画像枠の描画（画像パスがあれば表示、未設定・読込失敗時は「（仮）」）
+    const imgFrame = document.getElementById("qCharImgFrame");
+    if (imgFrame) {
+      if (q.img && q.img.trim() !== "") {
+        imgFrame.classList.add("has-img");
+        imgFrame.innerHTML = "";
+        const imgEl = document.createElement("img");
+        imgEl.src = q.img;
+        imgEl.alt = q.charName;
+        imgEl.loading = "eager";
+        imgEl.onerror = () => {
+          imgFrame.classList.remove("has-img");
+          imgFrame.innerHTML = '<span class="char-img-placeholder">（仮）</span>';
+        };
+        imgFrame.appendChild(imgEl);
+      } else {
+        imgFrame.classList.remove("has-img");
+        imgFrame.innerHTML = '<span class="char-img-placeholder">（仮）</span>';
+      }
+    }
+
+    // 4択＋「わからない」生成
+    const opts = buildOptionsForQuestion(q);
+    const prev = state.answers[q.id];
+    const nums = ["①", "②", "③", "④"];
+    const wrap = document.getElementById("choicesWrap");
+
+    const choiceHtml = opts.map((o, i) => {
+      const isSel = prev && prev.type === "choice" && prev.text === o.text;
+      return `
+        <button type="button" class="choice-btn${isSel ? " selected" : ""}" data-kind="choice" data-idx="${i}">
+          <span class="choice-num">${nums[i]}</span>
+          <span class="choice-text">${escapeHtml(o.text)}</span>
+        </button>
+      `;
+    }).join("");
+
+    const isUnkSel = prev && prev.type === "unknown";
+    const unkHtml = `
+      <button type="button" class="choice-btn unknown-btn${isUnkSel ? " selected" : ""}" data-kind="unknown">
+        <span class="choice-num">→</span>
+        <span class="choice-text">
+          次に進む
+          <span class="choice-sub">わからない・ピンとこない時は無理に当てずこちらを選ぶと精度アップ</span>
+        </span>
+      </button>
+    `;
+
+    wrap.innerHTML = choiceHtml + unkHtml;
+
+    // 選択肢と「次に進む」のクリックイベントを登録
+    wrap.querySelectorAll(".choice-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (state.isTransitioning) return;
+        const kind = btn.getAttribute("data-kind");
+        if (kind === "choice") {
+          const optIdx = Number(btn.getAttribute("data-idx"));
+          const chosen = opts[optIdx];
+          if (!chosen) return;
+          selectAnswer({ type: "choice", text: chosen.text, isCorrect: chosen.isCorrect }, btn);
+        } else {
+          selectAnswer({ type: "unknown", text: "次に進む", isCorrect: false }, btn);
+        }
+      });
+    });
+
+    document.getElementById("prevBtn").textContent = idx === 0 ? "← タイトルへ" : "← 前の問題へ";
+  }
+
+  function selectAnswer(answerObj, clickedBtn) {
+    const q = state.queue[state.currentIndex];
+    state.isTransitioning = true;
+    state.answers[q.id] = answerObj;
+
+    // 選択状態の視覚フィードバック
+    const wrap = document.getElementById("choicesWrap");
+    wrap.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("selected"));
+    if (clickedBtn) clickedBtn.classList.add("selected");
+
+    if (answerObj.type === "unknown") {
+      SoundFX.playUnknown();
+    } else {
+      SoundFX.playTap();
+    }
+
+    setTimeout(() => {
+      state.isTransitioning = false;
+      if (state.currentIndex + 1 < state.queue.length) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        finishDiagnosis();
+      }
+    }, 110);
+  }
+
+  function finishDiagnosis() {
+    document.getElementById("progressFill").style.width = "100%";
+    document.getElementById("loadingSub").textContent =
+      state.mode === "40"
+        ? "全40問の反応パターンから高精度な生まれ年分布を算出しています…"
+        : "20問の反応パターンから生まれ年と世代傾向を逆算しています…";
+    switchScreen("loading");
+
+    setTimeout(() => {
+      try {
+        const result = runAgeDiagnosis(state.queue, state.answers);
+        state.currentResult = result;
+        saveHistory(result);
+        renderResult(result);
+        SoundFX.playReveal();
+        switchScreen("result");
+      } catch (err) {
+        console.error(err);
+        showToast("診断の計算中にエラーが発生しました");
+        switchScreen("title");
+      }
+    }, 650);
+  }
+
+  /* =========================
+     結果画面レンダリング
+     ========================= */
+  function renderResult(res) {
+    document.getElementById("resModeBadge").textContent =
+      res.mode === "20" ? "クイック20問診断" : "精密40問フル診断";
+    document.getElementById("resStyleBadge").textContent = res.persona.styleLabel;
+    document.getElementById("resCatWrap").innerHTML = getResultCatSvg(res.persona.catType);
+
+    if (res.isLowData) {
+      document.getElementById("resAgeLabel").textContent = "推定年齢（参考値・反応データ不足）";
+      document.getElementById("resAgeNum").innerHTML = "判定保留";
+      document.getElementById("resBirthText").textContent = "元ネタが一致した問題が少なく、年代特定を見送りました";
+      document.getElementById("resRangeText").textContent = "下の答え合わせを確認して、ぜひ再挑戦してみてください";
+    } else {
+      document.getElementById("resAgeLabel").textContent = `あなたの推定年齢（${CURRENT_YEAR}年時点）`;
+      document.getElementById("resAgeNum").innerHTML = `${res.estAge}<span class="result-age-unit">歳</span>`;
+      document.getElementById("resBirthText").textContent =
+        `推定生まれ年：${res.estBy}年（${toWareki(res.estBy)}）前後`;
+      document.getElementById("resRangeText").textContent =
+        `推定レンジ：${res.lowAge}〜${res.highAge}歳（誤差目安 ±${res.stdBy.toFixed(1)}歳）`;
+    }
+
+    document.getElementById("resTierBadge").textContent = res.persona.tier;
+    document.getElementById("resNickname").textContent = res.persona.nickname;
+    document.getElementById("resComment").textContent = res.persona.comment;
+
+    document.getElementById("resConfVal").textContent = `${res.confidence}%`;
+    document.getElementById("resConfSub").textContent =
+      res.isLowData ? "データ不足" : `ばらつき ±${res.stdBy.toFixed(1)}歳`;
+
+    document.getElementById("resPeakEraVal").textContent = res.isLowData ? "—" : res.peakEra.short;
+    document.getElementById("resPeakEraSub").textContent =
+      res.isLowData ? "反応データ不足" : `的中率 ${res.peakEra.pct}%`;
+
+    document.getElementById("resScoreVal").textContent = `${res.counts.okCount} / ${res.qCount}`;
+    document.getElementById("resScoreSub").textContent = `次に進む ${res.counts.unkCount}問`;
+
+    // 20問モード時のアップグレードバナー制御
+    const upgradeBanner = document.getElementById("upgradeBanner");
+    upgradeBanner.classList.toggle("hidden", res.mode !== "20");
+
+    // 20問→40問アップグレード時の比較ボックス制御
+    const compareBox = document.getElementById("compareBox");
+    if (res.mode === "40" && state.last20Snapshot && !res.isLowData) {
+      const s20 = state.last20Snapshot;
+      compareBox.classList.remove("hidden");
+      document.getElementById("cmp20Age").textContent = `${s20.estAge}歳（${s20.estBy}年生）`;
+      document.getElementById("cmp20Sd").textContent = `推定幅 ${s20.lowAge}〜${s20.highAge}歳（±${s20.stdBy.toFixed(1)}歳）`;
+      document.getElementById("cmp40Age").textContent = `${res.estAge}歳（${res.estBy}年生）`;
+      document.getElementById("cmp40Sd").textContent = `推定幅 ${res.lowAge}〜${res.highAge}歳（±${res.stdBy.toFixed(1)}歳）`;
+
+      const sdDiff = s20.stdBy - res.stdBy;
+      document.getElementById("compareNote").textContent =
+        sdDiff > 0.05
+          ? `40問化により推定のばらつきが ${sdDiff.toFixed(2)}歳 縮小し、年齢レンジがより鋭く絞られました。`
+          : `全40問のデータで再計算し、5年代すべての反応を反映した推定結果へ更新しました。`;
+    } else {
+      compareBox.classList.add("hidden");
+    }
+
+    // 実年齢チェック欄をリセット
+    document.getElementById("realAgeInput").value = "";
+    document.getElementById("realAgeOutput").style.display = "none";
+
+    // Xシェアリンクを設定
+    const shareText = buildShareText(res);
+    document.getElementById("shareXBtn").href =
+      `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+
+    // グラフ・年代バー・答え合わせ・履歴を描画
+    renderDistributionChart(res);
+    renderEraBars(res);
+
+    document.getElementById("answerSummaryStrip").innerHTML = `
+      <span class="ans-stat-pill ok">正解 ${res.counts.okCount}問</span>
+      <span class="ans-stat-pill ng">不正解 ${res.counts.ngCount}問</span>
+      <span class="ans-stat-pill">次に進む ${res.counts.unkCount}問</span>
+    `;
+
+    state.reviewFilter = "all";
+    document.querySelectorAll("#reviewFilters .pill-btn").forEach(b => {
+      b.classList.toggle("active", b.getAttribute("data-filter") === "all");
+    });
+    renderReviewList(res);
+    renderHistoryLists();
+  }
+
+  /* =========================
+     生まれ年 確率分布グラフ（SVG）
+     ========================= */
+  function renderDistributionChart(res) {
+    const svg = document.getElementById("distSvg");
+    const wrap = document.getElementById("distWrap");
+    const tooltip = document.getElementById("distTooltip");
+
+    const W = 640, H = 218;
+    const padL = 34, padR = 20, padT = 28, padB = 44;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const years = res.birthYears;
+    const probs = res.byPost;
+    const minY = years[0];
+    const maxY = years[years.length - 1];
+    const maxP = Math.max(...probs, 0.01);
+
+    const xOf = y => padL + ((y - minY) / (maxY - minY)) * plotW;
+    const yOf = p => padT + plotH - (p / maxP) * plotH;
+
+    const parts = [];
+
+    // 横グリッド
+    for (let i = 0; i <= 3; i++) {
+      const y = padT + (plotH / 3) * i;
+      parts.push(`<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#EAE4D8" stroke-width="1"/>`);
+    }
+
+    // ±1SDのハイライト帯
+    if (!res.isLowData) {
+      const x1 = xOf(Math.max(minY, res.meanBy - res.stdBy));
+      const x2 = xOf(Math.min(maxY, res.meanBy + res.stdBy));
+      parts.push(`<rect x="${x1}" y="${padT}" width="${Math.max(2, x2 - x1)}" height="${plotH}" fill="rgba(245, 166, 35, 0.22)"/>`);
+    }
+
+    // エリアと折れ線
+    const linePts = years.map((yr, i) => `${xOf(yr).toFixed(1)},${yOf(probs[i]).toFixed(1)}`);
+    const areaPath = `M ${xOf(minY).toFixed(1)},${(padT + plotH).toFixed(1)} L ${linePts.join(" L ")} L ${xOf(maxY).toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+    parts.push(`<path d="${areaPath}" fill="rgba(26, 115, 232, 0.16)"/>`);
+    parts.push(`<polyline points="${linePts.join(" ")}" fill="none" stroke="#1A73E8" stroke-width="3" stroke-linejoin="round"/>`);
+
+    // 推定平均ライン＆ドット
+    if (!res.isLowData) {
+      const xm = xOf(res.meanBy);
+      const peakIdx = Math.min(years.length - 1, Math.max(0, Math.round(res.meanBy) - minY));
+      const ym = yOf(probs[peakIdx]);
+      parts.push(`<line x1="${xm}" y1="${padT}" x2="${xm}" y2="${padT + plotH}" stroke="#1B1C1D" stroke-width="2" stroke-dasharray="4 3"/>`);
+      parts.push(`<circle cx="${xm}" cy="${ym}" r="5.5" fill="#F5A623" stroke="#1B1C1D" stroke-width="2.5"/>`);
+      const labelAnchor = xm > W - 125 ? "end" : (xm < 125 ? "start" : "middle");
+      parts.push(`<text x="${xm}" y="${padT - 8}" text-anchor="${labelAnchor}" font-size="12" font-weight="900" fill="#1B1C1D">推定 ${res.estBy}年生（${res.estAge}歳）</text>`);
+    }
+
+    // X軸（5年刻み：西暦＋年齢）
+    parts.push(`<line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#1B1C1D" stroke-width="2"/>`);
+    for (let yr = 1965; yr <= maxY; yr += 5) {
+      const x = xOf(yr);
+      const age = CURRENT_YEAR - yr;
+      parts.push(`<line x1="${x}" y1="${padT + plotH}" x2="${x}" y2="${padT + plotH + 5}" stroke="#1B1C1D" stroke-width="1.5"/>`);
+      parts.push(`<text x="${x}" y="${padT + plotH + 18}" text-anchor="middle" font-size="11" font-weight="700" fill="#1B1C1D">${yr}</text>`);
+      parts.push(`<text x="${x}" y="${padT + plotH + 33}" text-anchor="middle" font-size="10" fill="#5A5E65">${age}歳</text>`);
+    }
+
+    // ホバー・タップ用の透明ヒット領域
+    const stepW = plotW / Math.max(1, years.length - 1);
+    years.forEach((yr, i) => {
+      const x = xOf(yr) - stepW / 2;
+      const pct = (probs[i] * 100).toFixed(1);
+      const tip = `${yr}年（${toWareki(yr)}・${CURRENT_YEAR - yr}歳）：確率 ${pct}%`;
+      parts.push(`<rect class="dist-hit" data-tip="${escapeHtml(tip)}" x="${x.toFixed(1)}" y="${padT}" width="${(stepW + 0.5).toFixed(1)}" height="${plotH}" fill="transparent" style="cursor:crosshair;"/>`);
+    });
+
+    svg.innerHTML = parts.join("");
+
+    svg.querySelectorAll(".dist-hit").forEach(rect => {
+      const showTip = (clientX, clientY) => {
+        const b = wrap.getBoundingClientRect();
+        tooltip.textContent = rect.getAttribute("data-tip");
+        tooltip.style.opacity = "1";
+        const left = Math.min(b.width - tooltip.offsetWidth - 6, Math.max(6, clientX - b.left + 10));
+        const top = Math.max(4, clientY - b.top - 34);
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${top}px`;
+      };
+      rect.addEventListener("mousemove", e => showTip(e.clientX, e.clientY));
+      rect.addEventListener("touchstart", e => {
+        if (e.touches[0]) showTip(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      rect.addEventListener("mouseleave", () => { tooltip.style.opacity = "0"; });
+    });
+  }
+
+  /* =========================
+     5年代別 反応バー＆答え合わせ一覧
+     ========================= */
+  function renderEraBars(res) {
+    const container = document.getElementById("eraBars");
+    container.innerHTML = res.eraStats.map(es => `
+      <div>
+        <div class="bar-row-top">
+          <span>${escapeHtml(es.label)}</span>
+          <span>${es.pct}%（${es.ok} / ${es.total}問的中）</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${es.pct}%;background:${es.color};"></div>
+        </div>
+      </div>
+    `).join("");
+
+    const noteEl = document.getElementById("eraSummaryNote");
+    if (res.isLowData) {
+      noteEl.textContent = "的中した年代データが少なかったため、今回は参考表示となっています。";
+    } else {
+      noteEl.textContent = `最も反応が強かったのは「${res.peakEra.label}（${res.peakEra.pct}%）」でした！この年代の元ネタ知識が推定年齢の大きな決め手になっています。`;
+    }
+  }
+
+  function renderReviewList(res) {
+    const filter = state.reviewFilter;
+    const ordered = [...state.queue].sort((a, b) => a.id - b.id);
+
+    const filtered = ordered.filter(q => {
+      const ans = state.answers[q.id];
+      const status = !ans || ans.type === "unknown" ? "unk" : (ans.isCorrect ? "ok" : "ng");
+      if (filter === "ok" || filter === "ng" || filter === "unk") return status === filter;
+      if (filter !== "all") return q.era === filter;
+      return true;
+    });
+
+    const listEl = document.getElementById("reviewList");
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div style="padding:16px;text-align:center;font-size:13px;color:var(--ink-sub);">該当する問題がありません。</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(q => {
+      const ans = state.answers[q.id];
+      const status = !ans || ans.type === "unknown" ? "unk" : (ans.isCorrect ? "ok" : "ng");
+      const statusLabel = status === "ok" ? "正解！" : (status === "ng" ? "不正解" : "次に進む");
+      const g = GENRES[q.genre];
+      const userChoiceNote = status === "ng" && ans
+        ? `<div style="font-size:12px;color:var(--red);font-weight:700;margin-bottom:2px;">あなたの選択：${escapeHtml(ans.text)}</div>`
+        : "";
+
+      return `
+        <div class="review-item ${status}">
+          <div class="review-top">
+            <span class="review-char">${escapeHtml(q.charName)} <span style="font-size:11.5px;font-weight:700;color:var(--ink-sub);">(${escapeHtml(q.yearLabel)}・${escapeHtml(g.label)})</span></span>
+            <span class="review-tag">${statusLabel}</span>
+          </div>
+          ${userChoiceNote}
+          <div class="review-ans">元ネタ原作：${escapeHtml(q.answer)}</div>
+          <div class="review-reason">${escapeHtml(q.explain)}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function buildShareText(res) {
+    const modeName = res.mode === "20" ? "クイック20問診断" : "精密40問フル診断";
+    if (res.isLowData) {
+      return `【にゃんこ大戦争 オマージュ年代診断（${modeName}）】\n結果は「${res.persona.nickname}」！\n反応データが少なすぎて判定保留でした！\n#にゃんこ大戦争年代診断 #にゃんこ大戦争`;
+    }
+    return `【にゃんこ大戦争 オマージュ年代診断（${modeName}）】\n推定年齢：${res.estAge}歳（${res.estBy}年・${toWareki(res.estBy)}生まれ前後／目安±${res.stdBy.toFixed(1)}歳）\n称号：${res.persona.nickname}\n最も強い直撃年代：${res.peakEra.short}（${res.peakEra.pct}%）\n元ネタ的中：${res.counts.okCount}/${res.qCount}問\n#にゃんこ大戦争年代診断 #にゃんこ大戦争`;
+  }
+
+  /* =========================
+     診断履歴管理（localStorage）
+     ========================= */
+  function loadHistory() {
+    try {
+      const raw = localStorage.getItem(HISTORY_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveHistory(res) {
+    try {
+      const hist = loadHistory();
+      const now = new Date();
+      const dateStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      hist.unshift({
+        date: dateStr,
+        mode: res.mode,
+        isLowData: res.isLowData,
+        estAge: res.estAge,
+        estBy: res.estBy,
+        sd: Number(res.stdBy.toFixed(1)),
+        nickname: res.persona.nickname
+      });
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(hist.slice(0, 6)));
+    } catch (_) {}
+  }
+
+  function renderHistoryLists() {
+    const hist = loadHistory();
+    const html = hist.length === 0
+      ? `<div style="font-size:12.5px;color:var(--ink-sub);">まだ履歴はありません。</div>`
+      : hist.map(h => `
+          <div class="history-row">
+            <div>
+              <span class="q-badge" style="margin-right:6px;">${h.mode}問</span>
+              <strong>${h.isLowData ? "判定保留" : `${h.estAge}歳（${h.estBy}年生 / ±${h.sd}歳）`}</strong>
+              <span style="color:var(--ink-sub);margin-left:6px;">${escapeHtml(h.nickname)}</span>
+            </div>
+            <span style="font-size:11px;color:var(--ink-sub);">${escapeHtml(h.date)}</span>
+          </div>
+        `).join("");
+
+    document.getElementById("resultHistoryList").innerHTML = html;
+    const titleCard = document.getElementById("titleHistoryCard");
+    if (hist.length > 0) {
+      titleCard.style.display = "block";
+      document.getElementById("titleHistoryList").innerHTML = html;
+    } else {
+      titleCard.style.display = "none";
+    }
+  }
+
+  function clearHistory() {
+    try { localStorage.removeItem(HISTORY_KEY); } catch (_) {}
+    renderHistoryLists();
+    showToast("診断履歴を消去しました");
+  }
+
+  /* =========================
+     イベントリスナー登録
+     ========================= */
+  document.getElementById("start20Btn").addEventListener("click", () => startDiagnosis("20"));
+  document.getElementById("start40Btn").addEventListener("click", () => startDiagnosis("40"));
+  document.getElementById("upgradeTo40Btn").addEventListener("click", upgradeTo40);
+
+  document.getElementById("homeBtn").addEventListener("click", () => {
+    renderHistoryLists();
+    switchScreen("title");
+  });
+  document.getElementById("backTitleBtn").addEventListener("click", () => {
+    renderHistoryLists();
+    switchScreen("title");
+  });
+  document.getElementById("quitBtn").addEventListener("click", () => {
+    renderHistoryLists();
+    switchScreen("title");
+  });
+
+  document.getElementById("prevBtn").addEventListener("click", () => {
+    if (state.isTransitioning) return;
+    if (state.currentIndex > 0) {
+      state.currentIndex--;
+      renderQuestion();
+    } else {
+      renderHistoryLists();
+      switchScreen("title");
+    }
+  });
+
+  // 効果音ON/OFF切り替え（タイトル画面・診断画面の両ボタンを同期）
+  document.querySelectorAll(".js-sound-toggle").forEach(btn => {
+    btn.addEventListener("click", () => {
+      SoundFX.enabled = !SoundFX.enabled;
+      document.querySelectorAll(".js-sound-toggle").forEach(b => {
+        b.classList.toggle("muted", !SoundFX.enabled);
+      });
+      document.querySelectorAll(".js-sound-icon").forEach(el => {
+        el.textContent = SoundFX.enabled ? "🔊" : "🔇";
+      });
+      document.querySelectorAll(".js-sound-text").forEach(el => {
+        el.textContent = SoundFX.enabled ? "音ON" : "音OFF";
+      });
+      if (SoundFX.enabled) SoundFX.playTap();
+    });
+  });
+
+  // キーボード操作（1〜4で選択 / 5で次に進む / Backspaceで戻る）
+  document.addEventListener("keydown", e => {
+    if (state.screen !== "quiz" || state.isTransitioning) return;
+    if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+
+    if (["1", "2", "3", "4"].includes(e.key)) {
+      e.preventDefault();
+      const idx = Number(e.key) - 1;
+      const btn = document.querySelector(`#choicesWrap .choice-btn[data-kind="choice"][data-idx="${idx}"]`);
+      if (btn) btn.click();
+    } else if (e.key === "5") {
+      e.preventDefault();
+      const btn = document.querySelector('#choicesWrap .choice-btn[data-kind="unknown"]');
+      if (btn) btn.click();
+    } else if (e.key === "Backspace") {
+      e.preventDefault();
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+      }
+    }
+  });
+
+  // 結果コピー（iFrame対応のexecCommandを使用）
+  document.getElementById("copyResultBtn").addEventListener("click", () => {
+    if (!state.currentResult) return;
+    const text = buildShareText(state.currentResult);
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      showToast("診断結果をコピーしました！");
+    } catch (_) {
+      showToast("コピーに失敗しました");
+    }
+  });
+
+  // 実年齢との答え合わせ
+  document.getElementById("checkRealAgeBtn").addEventListener("click", () => {
+    const res = state.currentResult;
+    const val = Number(document.getElementById("realAgeInput").value);
+    const out = document.getElementById("realAgeOutput");
+    if (!res || !Number.isFinite(val) || val < 6 || val > 99) {
+      showToast("6〜99の年齢を入力してください");
+      return;
+    }
+    out.style.display = "block";
+    if (res.isLowData) {
+      out.textContent = `実年齢 ${val}歳 ですね！今回は反応データが少なかったため、答え合わせをチェックした後にぜひ40問フル診断もお試しください。`;
+      return;
+    }
+    const diff = res.estAge - val;
+    const absDiff = Math.abs(diff);
+    if (absDiff <= 1) {
+      out.textContent = `実年齢 ${val}歳 に対し推定 ${res.estAge}歳（誤差 ${absDiff}歳）！ドンピシャの超的中です！`;
+    } else if (absDiff <= 3) {
+      out.textContent = `実年齢 ${val}歳 に対し推定 ${res.estAge}歳（誤差 ${diff > 0 ? "+" : ""}${diff}歳）！かなり鋭く年代を射抜きました。`;
+    } else if (diff > 0) {
+      out.textContent = `実年齢 ${val}歳 に対し推定 ${res.estAge}歳（+${diff}歳シブめ）！同世代より昭和〜レトロの元ネタに詳しい「通」タイプです。`;
+    } else {
+      out.textContent = `実年齢 ${val}歳 に対し推定 ${res.estAge}歳（${diff}歳若め）！新しいカルチャーや最新ゲームの元ネタへの感度が抜群です。`;
+    }
+  });
+
+  // 答え合わせフィルター
+  document.getElementById("reviewFilters").addEventListener("click", e => {
+    const btn = e.target.closest(".pill-btn[data-filter]");
+    if (!btn || !state.currentResult) return;
+    state.reviewFilter = btn.getAttribute("data-filter");
+    document.querySelectorAll("#reviewFilters .pill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderReviewList(state.currentResult);
+  });
+
+  // 履歴消去ボタン
+  document.getElementById("clearHistoryTitleBtn").addEventListener("click", clearHistory);
+  document.getElementById("clearHistoryResBtn").addEventListener("click", clearHistory);
+
+  // 初期表示
+  renderHistoryLists();
+})();
+</script>
+</body>
+</html>
